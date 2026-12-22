@@ -899,11 +899,26 @@ function signViewHTML(){
 async function submitSigned(){
   if(!document.getElementById('agree').checked){flash('סמן/י שקראת והבנת את המסמך');return}
   if(!allSigned()){flash('יש לחתום בתיבת החתימה');return}
-  S.retLink=await linkOf('r',curSrc());
+  S.retLink=await linkOf('r',curSrc());S.copyLink=await linkOf('v',curSrc());saveSignedCopy();
   const v=S.v,box=document.getElementById('afterSigned');
   if(!S.retLink){box.innerHTML='<div class="note">אין כתובת אתר מפורסמת, ולכן לא ניתן ליצור קישור חוזר.</div>';return}
-  box.innerHTML=`<div class="note" style="margin-top:14px">✅ החתימה נקלטה. כדי שהיא תגיע אל ${esc(v.bName||'המתווך')}, שלח/י אותה עכשיו:</div><div class="brow" style="margin-top:10px"><button class="btn" onclick="retShare()">📤 שלח</button>${v.bPhone?'<button class="btn sec" onclick="retCh(\'wa\')">🟢 וואטסאפ</button><button class="btn sec" onclick="retCh(\'sms\')">💬 SMS</button>':''}${v.bEmail?'<button class="btn sec" onclick="retCh(\'mail\')">📧 מייל</button>':''}<button class="btn sec" onclick="window.print()">🖨️ עותק</button></div>`;
+  box.innerHTML=`<div class="note" style="margin-top:14px">✅ החתימה נקלטה ונשמרה בארכיון במכשיר הזה.<br><b>כדי שהיא תגיע אל ${esc(v.bName||'המתווך')}, לחץ/י על אחד הכפתורים ואז על "שלח" באפליקציה שנפתחת:</b></div><div class="brow" style="margin-top:10px">${v.bPhone?'<button class="btn" onclick="retCh(\'wa\')">🟢 וואטסאפ למתווך</button><button class="btn sec" onclick="retCh(\'sms\')">💬 SMS למתווך</button>':''}${v.bEmail?'<button class="btn sec" onclick="retCh(\'mail\')">📧 מייל למתווך</button>':''}<button class="btn sec" onclick="retShare()">📤 שיתוף</button></div>
+  <div class="note" style="margin-top:14px"><b>עותק חתום עבורך:</b> שלח/י לעצמך קישור לעותק שלך.</div><div class="brow" style="margin-top:10px">${v.cEmail?'<button class="btn sec" onclick="copyCh(\'mail\')">📧 שלח לי במייל</button>':''}${v.cPhone?'<button class="btn sec" onclick="copyCh(\'sms\')">💬 שלח לי ב-SMS</button><button class="btn sec" onclick="copyCh(\'wa\')">🟢 שלח לי בוואטסאפ</button>':''}<button class="btn sec" onclick="window.print()">🖨️ הדפס / שמור PDF</button></div>
+  <div class="hint" style="margin-top:8px">האתר לא שולח הודעות מעצמו. כל כפתור פותח את האפליקציה במכשיר שלך עם הודעה מוכנה, ואתה לוחץ "שלח".</div>`;
   box.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function saveSignedCopy(){
+  try{
+    const v=Object.assign({},S.v);BKEYS.forEach(x=>delete v[x]);
+    const rec={id:S.docId,tpl:S.tpl,preset:!!S.preset,v,k:S.strokes||{},times:S.sigTimes||{},step:99,status:'נחתם',name:fullName(S.v.cFirst,S.v.cLast)||S.v.p2Name||'',counted:true,upd:Date.now()};
+    const a=docsList().filter(d=>d.id!==rec.id);a.unshift(rec);store.set('docs',JSON.stringify(a.slice(0,40)));return true;
+  }catch(e){return false}
+}
+function copyCh(ch){
+  const v=S.v,txt=`העותק החתום שלי של ${docTitleText()}:\n${S.copyLink}`,b=encodeURIComponent(txt),ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
+  if(ch==='wa')window.open(`https://wa.me/${waNum(v.cPhone)}?text=${b}`,'_blank');
+  else if(ch==='sms')location.href=`sms:${String(v.cPhone).replace(/[^\d+]/g,'')}${ios?'&':'?'}body=${b}`;
+  else location.href=`mailto:${encodeURIComponent(v.cEmail)}?subject=${encodeURIComponent('העותק החתום שלי')}&body=${b}`;
 }
 function retMsg(){return `שלום, חתמתי על ${docTitleText()}. לקבלת המסמך החתום:\n${S.retLink}`}
 function retShare(){const m=retMsg();if(navigator.share)navigator.share({title:'מסמך חתום',text:m}).catch(()=>{});else{copyText(m);flash('ההודעה הועתקה. הדבק אותה בוואטסאפ או במייל')}}
