@@ -842,6 +842,7 @@ async function unpack(s){
   return JSON.parse(new TextDecoder().decode(u8));
 }
 const packK=k=>({w:k.w,s:k.s.map(st=>{const o=[st[0],st[1]];for(let i=2;i<st.length;i+=2)o.push(st[i]-st[i-2],st[i+1]-st[i-1]);return o})});
+const thinK=k=>({w:k.w,s:k.s.map(st=>{const o=[Math.round(st[0]),Math.round(st[1])];for(let i=2;i<st.length-2;i+=2){const x=Math.round(st[i]),y=Math.round(st[i+1]);if(Math.abs(x-o[o.length-2])+Math.abs(y-o[o.length-1])>=7)o.push(x,y)}if(st.length>2)o.push(Math.round(st[st.length-2]),Math.round(st[st.length-1]));return o})});
 const unpackK=k=>({w:k.w,s:k.s.map(st=>{const o=[st[0],st[1]];for(let i=2;i<st.length;i+=2)o.push(o[i-2]+st[i],o[i-1]+st[i+1]);return o})});
 const baseUrl=()=>window.BASE_OVERRIDE||(/^https?:$/.test(location.protocol)?location.origin+location.pathname:String(S.v.bBase||'').trim().split('#')[0]);
 const newId=()=>'d'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
@@ -849,7 +850,7 @@ const curSrc=()=>{if(!S.docId)S.docId=newId();return{tpl:S.tpl,preset:S.preset,v
 function payloadOf(mode,src){
   const v=Object.assign({},src.v);delete v.bLogo;delete v.bBase;if(mode==='r')BKEYS.forEach(x=>delete v[x]);
   const o={id:src.id,t:src.tpl,p:src.preset?1:0,v};
-  if(mode!=='s'){o.k={};Object.keys(src.k||{}).forEach(r=>o.k[r]=packK(src.k[r]));o.tm=src.tm||{}}
+  if(mode!=='s'){o.k={};Object.keys(src.k||{}).forEach(r=>o.k[r]=packK(thinK(src.k[r])));o.tm=src.tm||{}}
   return o;
 }
 async function linkOf(mode,src){const b=baseUrl();if(!b)return '';return b+'#'+mode+'='+await pack(payloadOf(mode,src))}
@@ -894,7 +895,7 @@ function signViewHTML(){
   if(ro)return `<div class="card"><h2>✅ עותק חתום</h2><p class="sub noprint">${esc(v.bName||'')} שלח/ה לך את העותק החתום. אפשר להדפיס או לשמור כ-PDF.</p><div class="docwrap">${docHTML()}</div><div class="nav noprint"><span></span><button class="btn" onclick="window.print()">🖨️ הדפס / שמור PDF</button></div></div>`;
   return `<div class="card"><h2>מסמך לחתימה</h2><p class="sub noprint">${esc(v.bName||'המתווך')} שלח/ה לך מסמך. קרא/י אותו ואז חתום/י באצבע.</p><div class="docwrap">${docHTML()}</div>
   <h2 class="noprint" style="margin-top:20px">חתימה</h2><label class="chk noprint"><input type="checkbox" id="agree"> קראתי והבנתי את תוכן המסמך</label><div class="sigs noprint">${pads}</div>
-  <div class="nav noprint"><span></span><button class="btn ok" onclick="submitSigned()">✍️ חתום ושלח</button></div><div id="afterSigned" class="noprint"></div></div>`;
+  <div class="nav noprint"><span></span><button class="btn" onclick="submitSigned()">💾 שמירה</button></div><div id="afterSigned" class="noprint"></div></div>`;
 }
 async function submitSigned(){
   if(!document.getElementById('agree').checked){flash('סמן/י שקראת והבנת את המסמך');return}
