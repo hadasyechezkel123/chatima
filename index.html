@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>חתימה למתווכים – חוזים בקלות</title>
+<style>
+:root{--bg:#ffffff;--card:#fff;--ink:#0b2a66;--mut:#5a6f9a;--pri:#1457e6;--pri2:#e6eeff;--ok:#1457e6;--bad:#d93025;--bd:#cfdcf7}
+body{background:linear-gradient(#eaf1ff 0,#fff 260px)!important}
+header{background:linear-gradient(90deg,#0b3fb8,#1f6bff)!important;border:0!important;color:#fff}
+header .logo,header .logo span{color:#fff!important}
+header .trial{background:#fff;color:#0b3fb8;font-weight:700}
+.card{border-color:#cfdcf7!important;box-shadow:0 6px 24px rgba(20,87,230,.08)!important}
+h1,h2{color:#0b3fb8}
+.tpl{border-color:#cfdcf7;color:#0b2a66}.tpl b{color:#0b3fb8}.tpl .ic{filter:hue-rotate(0deg)}.tpl:hover{background:#f3f7ff}
+.btn.ok{background:#0b3fb8;border-color:#0b3fb8}
+.note{background:#eef4ff!important;border-color:#bcd0f7!important;color:#0b3fb8!important}
+.progress i{background:linear-gradient(90deg,#1457e6,#4d8dff)!important}
+#doc h1{color:#0b3fb8}#doc .cl h3{color:#0b3fb8}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Arial,"Noto Sans Hebrew",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+header{background:#fff;border-bottom:1px solid var(--bd);padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px;color:var(--pri)}.logo span{color:var(--ink);font-weight:500;font-size:14px;margin-right:8px}
+.trial{font-size:13px;background:var(--pri2);color:var(--pri);padding:4px 12px;border-radius:99px;cursor:pointer;border:0}
+main{max-width:860px;margin:24px auto;padding:0 16px 60px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:24px;box-shadow:0 2px 8px rgba(20,30,60,.04)}
+h1{font-size:26px;margin:0 0 6px}h2{font-size:21px;margin:0 0 4px}.sub{color:var(--mut);margin:0 0 18px}
+.progress{height:6px;background:var(--bd);border-radius:9px;margin-bottom:6px;overflow:hidden}.progress i{display:block;height:100%;background:var(--pri);transition:width .25s}
+.plabel{font-size:13px;color:var(--mut);margin-bottom:14px}
+.tpls{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:10px}
+.tpl{border:2px solid var(--bd);border-radius:14px;padding:18px;cursor:pointer;background:#fff;text-align:right;font:inherit;transition:.15s}
+.tpl:hover{border-color:var(--pri);transform:translateY(-2px)}.tpl .ic{font-size:30px}.tpl b{display:block;font-size:17px;margin:6px 0 2px}.tpl small{color:var(--mut)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.f{display:flex;flex-direction:column;gap:4px}.f.full{grid-column:1/-1}
+label{font-size:14px;font-weight:600}label em{color:var(--bad);font-style:normal}
+input,select,textarea{font:inherit;padding:10px 12px;border:1.5px solid var(--bd);border-radius:10px;background:#fff;color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 3px var(--pri2)}
+input.err,select.err{border-color:var(--bad)}.remcard{background:#fff7e6;border:1.5px solid #f5c26b;border-radius:14px;padding:12px 16px;margin:0 0 16px}.remcard h3{margin:0 0 8px;font-size:17px;color:#8a4b00}.rem{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 0;border-top:1px solid #f5dfb0}.rem:first-of-type{border-top:0}.remtxt b{display:block}.remtxt small{color:#7a5a20}.remact{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.btn.sm{padding:6px 12px;font-size:13px;text-decoration:none;display:inline-block}.remcard details summary{cursor:pointer;color:#8a4b00;font-weight:700;margin-top:8px}.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}.chips .cl2{font-size:12px;color:var(--mut);width:100%}.chip{display:inline-flex;align-items:center;background:#eaf2ff;border:1px solid #bcd3f7;border-radius:999px;overflow:hidden}.chip button{background:none;border:0;padding:5px 10px;font:inherit;font-size:13px;color:#0b2a66;cursor:pointer}.chip button:hover{background:#d5e5ff}.chip i{font-style:normal;padding:5px 8px;color:#6b7fa8;cursor:pointer;font-size:12px}.chip i:hover{color:var(--bad)}.savebtn{background:#fff;border:1.5px dashed var(--pri);color:var(--pri);border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}.saved{color:var(--ok);font-size:13px}.mstat{display:flex;align-items:center;gap:16px;background:linear-gradient(135deg,#0b3fb8,#1457e6);color:#fff;border-radius:14px;padding:14px 20px;margin:0 0 16px}.mstat .num{font-size:40px;font-weight:800;line-height:1;min-width:52px;text-align:center}.mstat b{display:block;font-size:16px}.mstat small{display:block;opacity:.85;margin-top:2px}.infobox{background:#eaf2ff;border:1px solid #bcd3f7;color:#0b2a66;border-radius:10px;padding:10px 14px;font-size:15px}.hint{font-size:12px;color:var(--mut)}.hint.w{color:var(--bad)}
+.chk{flex-direction:row;align-items:center;gap:8px}.chk input{width:auto}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:700;padding:11px 22px;border-radius:10px;border:1.5px solid var(--pri);background:var(--pri);color:#fff;cursor:pointer}
+.btn.sec{background:#fff;color:var(--pri)}.btn.ok{background:var(--ok);border-color:var(--ok)}.btn:disabled{opacity:.5}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.sigs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:16px 0}
+.sigpad{border:1.5px dashed var(--bd);border-radius:12px;padding:10px;background:#fff}
+.sigpad canvas{width:100%;height:120px;background:#fafbff;border-radius:8px;touch-action:none;cursor:crosshair;display:block}
+.sigpad .top{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:6px}
+.sigpad button{background:none;border:0;color:var(--pri);cursor:pointer;font:inherit;font-size:13px}
+.note{background:#fff8e1;border:1px solid #f3dc8a;color:#6a5200;border-radius:10px;padding:10px 14px;font-size:13px;margin:14px 0}
+/* המסמך */
+.docwrap{background:#e9ecf3;padding:16px;border-radius:12px;overflow:auto}
+#doc{background:#fff;width:210mm;max-width:100%;margin:0 auto;padding:18mm 16mm;font-family:"David","Times New Roman",serif;font-size:14px;line-height:1.75;color:#000;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+#doc h1{text-align:center;font-size:24px;margin:0 0 4px}#doc .meta{text-align:center;margin-bottom:18px;font-size:14px}
+#doc .cl{margin:10px 0}#doc .cl h3{font-size:15px;margin:0}#doc .cl p{margin:2px 0 0;text-align:justify}
+#doc .blank{color:#888;font-weight:400}
+#doc .sigrow{display:flex;gap:24px;margin-top:34px;flex-wrap:wrap;page-break-inside:avoid}
+#doc .sig{flex:1;min-width:150px;text-align:center}#doc .sigbox{height:64px;border-bottom:1.5px solid #000;display:flex;align-items:flex-end;justify-content:center}
+#doc .sigbox img{max-height:60px;max-width:100%}#doc .sig small{display:block;margin-top:3px}
+@media(max-width:700px){#doc{width:100%;padding:14px 12px}.sigs{grid-template-columns:1fr}body{overflow-x:hidden}}
+/* ===== דף נחיתה ===== */
+html{scroll-behavior:smooth}
+header{position:sticky;top:0;z-index:20}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;font-size:20px}
+.logo span{font-size:14px!important;opacity:.85;margin:0!important}
+.topnav{display:flex;gap:22px}.topnav a{color:#fff;text-decoration:none;font-size:15px;opacity:.92}.topnav a:hover{opacity:1;text-decoration:underline}
+@media(max-width:760px){.topnav{display:none}}
+.cta{font:inherit;font-weight:700;font-size:16px;padding:13px 26px;border-radius:12px;border:2px solid #1457e6;background:#1457e6;color:#fff;cursor:pointer;box-shadow:0 6px 16px rgba(20,87,230,.28);transition:.15s}
+.cta:hover{transform:translateY(-1px);background:#0f48c4}.cta.ghost{background:#fff;color:#1457e6;box-shadow:none}
+.cta.sm{padding:6px 16px;font-size:14px;background:#fff;color:#0b3fb8;border-color:#fff;box-shadow:none}.cta.inv{background:#fff;color:#0b3fb8;border-color:#fff}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}.narrow{max-width:760px}
+.hero{background:linear-gradient(160deg,#eaf1ff 0,#fff 70%);padding:56px 0 40px}
+.hero-in{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
+@media(max-width:860px){.hero-in{grid-template-columns:1fr}.hero-vis{order:-1}}
+.badge{display:inline-block;background:#e6eeff;color:#1457e6;font-weight:700;font-size:13px;padding:5px 14px;border-radius:99px;margin-bottom:14px}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.2;margin:0 0 14px;color:#0b2a66}
+.hero h1 u{text-decoration:none;color:#1457e6;background:linear-gradient(transparent 62%,#cfe0ff 62%)}
+.hero p{font-size:18px;color:#3d5280;max-width:520px;margin:0 0 22px}
+.ticks{list-style:none;padding:0;margin:20px 0 0;display:flex;gap:18px;flex-wrap:wrap;color:#3d5280;font-size:14px}.ticks li:before{content:"✓ ";color:#1457e6;font-weight:800}
+.paper{position:relative;background:#fff;border:1px solid #cfdcf7;border-radius:14px;padding:26px 24px 20px;box-shadow:0 20px 50px rgba(20,87,230,.18);transform:rotate(-2deg);max-width:340px;margin:0 auto}
+.pl{height:9px;background:#e3ebfa;border-radius:6px;margin:12px 0}.pl.w60{width:60%;height:12px;background:#b9cdf6}.pl.w80{width:80%}.pl.w40{width:40%}
+.signline{margin-top:20px;border-top:2px solid #0b2a66;padding-top:4px}.signline svg{width:150px;height:46px;display:block;margin-top:-50px}.signline small{color:#5a6f9a}
+.stamp{position:absolute;left:-14px;bottom:32px;background:#1457e6;color:#fff;font-weight:800;padding:6px 14px;border-radius:99px;transform:rotate(8deg);box-shadow:0 8px 18px rgba(20,87,230,.4)}
+.strip{background:#0b3fb8;color:#fff}.strip-in{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:20px;text-align:center}
+@media(max-width:640px){.strip-in{grid-template-columns:1fr 1fr}}
+.strip b{display:block;font-size:24px}.strip span{font-size:13px;opacity:.85}
+.sec{padding:64px 0}.sec.alt{background:#f3f7ff}
+.st{text-align:center;font-size:clamp(24px,3.5vw,34px);color:#0b2a66;margin:0 0 6px}.ss{text-align:center;color:#5a6f9a;margin:0 0 32px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.step{background:#fff;border:1px solid #cfdcf7;border-radius:16px;padding:24px;text-align:center}
+.step i{display:inline-flex;width:44px;height:44px;border-radius:50%;background:#1457e6;color:#fff;font-style:normal;font-weight:800;font-size:20px;align-items:center;justify-content:center;margin-bottom:10px}
+.step h3,.feat h3{margin:4px 0;color:#0b3fb8}.step p,.feat p{margin:0;color:#5a6f9a;font-size:15px}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.feat{border:1px solid #cfdcf7;border-radius:16px;padding:22px;background:#fff}.feat span{font-size:28px}
+.plans2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;align-items:stretch}
+.pl2{position:relative;background:#fff;border:2px solid #cfdcf7;border-radius:18px;padding:26px;text-align:center;display:flex;flex-direction:column}
+.pl2.best{border-color:#1457e6;box-shadow:0 14px 36px rgba(20,87,230,.2)}.pl2 h3{margin:0;color:#0b3fb8}
+.pr{font-size:38px;font-weight:800;color:#0b2a66;margin:8px 0}.pr small{font-size:15px;color:#5a6f9a;font-weight:500}
+.pl2 ul{list-style:none;padding:0;margin:8px 0 20px;text-align:right;flex:1}.pl2 li{padding:6px 0;border-bottom:1px solid #eef3fd;font-size:15px}.pl2 li:before{content:"✓ ";color:#1457e6;font-weight:800}
+.tag{position:absolute;top:-12px;right:50%;transform:translateX(50%);background:#1457e6;color:#fff;font-size:12px;font-weight:700;padding:3px 14px;border-radius:99px}
+.fine{text-align:center;color:#5a6f9a;font-size:13px;margin-top:16px}
+details{background:#fff;border:1px solid #cfdcf7;border-radius:12px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;color:#0b3fb8}details p{color:#3d5280;margin:8px 0 0}
+.final{background:linear-gradient(135deg,#0b3fb8,#1f6bff);color:#fff;text-align:center;padding:56px 0}.final h2{margin:0 0 8px;color:#fff;font-size:30px}.final p{margin:0 0 20px;opacity:.9}
+#lpTpls .tpl{cursor:pointer}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:10px}@media(max-width:700px){.duo{grid-template-columns:1fr}}
+.big{border:2px solid #cfdcf7;border-radius:16px;padding:20px;background:#fff}.big h2{margin:0 0 4px}.big p{margin:0 0 14px;color:var(--mut)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:10px}
+.role{font:inherit;font-weight:800;font-size:18px;padding:18px 10px;border-radius:12px;border:2px solid var(--pri);background:var(--pri2);color:var(--pri);cursor:pointer;transition:.15s}.role:hover{background:var(--pri);color:#fff}
+.more{margin-top:18px}.more summary{cursor:pointer;font-weight:700;color:var(--pri)}
+.logoBox{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.logoPrev{width:140px;height:64px;border:1.5px dashed var(--bd);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:13px;overflow:hidden;background:#fafcff}.logoPrev img{max-width:100%;max-height:100%}
+.logoBox input[type=file]{width:auto;max-width:230px;padding:6px}.linkbtn{background:none;border:0;color:var(--bad);cursor:pointer;font:inherit;font-size:13px}
+.banner{background:#eef4ff;border:1px solid #bcd0f7;border-radius:12px;padding:10px 14px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;color:#0b3fb8;font-size:14px}
+#doc .dlogo{max-height:70px;max-width:220px;display:block;margin:0 0 12px}
+.modal{position:fixed;inset:0;background:rgba(10,15,30,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+body.signing header .row,body.signing .supfab,body.signing .topnav{display:none}.supfab{position:fixed;bottom:18px;left:18px;z-index:8;background:#25d366;color:#fff;text-decoration:none;font-weight:700;padding:11px 16px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.22)}.supline{margin-top:14px;color:#fff;opacity:.95}.supline a{color:#fff;font-weight:800}.acct{margin-top:14px;padding-top:10px;border-top:1px solid #e3ebfb;font-size:12.5px;color:var(--mut)}.acct a{color:var(--mut);text-decoration:underline}.legalrow{margin-bottom:6px}.legalrow a{color:inherit;text-decoration:underline}.legal h3{margin:16px 0 4px;color:var(--ink)}.legal p,.legal li{line-height:1.7;font-size:14.5px}.legal .todo{background:#fff6dc;border:1px dashed #d9a300;border-radius:8px;padding:2px 8px;color:#7a5a00}.supfoot{margin-bottom:6px;font-weight:700}.supfoot a{color:inherit}@media print{.supfab{display:none}}.chk{display:flex;gap:8px;align-items:center;margin:12px 0;font-weight:600}.stm{display:block;color:#5a6f9a;font-size:11px;margin-top:2px}.arch{border:1.5px solid var(--bd);border-radius:14px;padding:12px 14px;margin-top:18px}.arch h3{margin:0 0 8px;color:var(--ink)}.arow{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #e3ebfb;flex-wrap:wrap}.arow:first-of-type{border-top:0}.ainfo{flex:1;min-width:160px}.ainfo b{display:block;font-size:14.5px}.ainfo small{color:var(--mut)}.abadge{font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px;background:#e6eeff;color:#0b3fb8}.abadge.ok{background:#dff5e6;color:#116b34}.abadge.dr{background:#fff1d6;color:#8a4b00}.abtns{display:flex;gap:6px;align-items:center}.abtns .btn{padding:6px 12px;font-size:13px}.xdel{border:0;background:none;color:#8a99bb;font-size:16px;cursor:pointer;padding:4px 6px}.backrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px;font-size:13px;color:var(--mut)}.backrow label{cursor:pointer;text-decoration:underline;color:var(--pri)}.clhead{border:0;background:none;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;padding:2px 0}.clhead span{color:var(--pri);margin-right:6px}.clist{max-height:240px;overflow:auto;margin-top:6px;border-top:1px solid #e3ebfb}.crow{display:flex;align-items:center;border-bottom:1px solid #e3ebfb}.crow button{flex:1;display:flex;justify-content:space-between;gap:12px;border:0;background:none;font:inherit;padding:10px 6px;cursor:pointer;text-align:right}.crow button:hover{background:#eaf1ff}.crow button span{color:var(--mut);direction:ltr}.crow i{padding:8px 10px;color:#8a99bb;cursor:pointer;font-style:normal}.clbar{background:#f5f8ff;border:1.5px solid var(--bd);border-radius:12px;padding:10px 12px}.clbar .top{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}.clbar input.cs{padding:7px 10px;border:1.5px solid var(--bd);border-radius:9px;font:inherit;min-width:150px}.clbar .list{display:flex;flex-wrap:wrap;gap:6px;max-height:112px;overflow:auto}.sendbox{border:1.5px solid var(--bd);border-radius:14px;padding:14px;margin-top:18px;background:#f5f8ff}.sendbox h3{margin:0 0 8px;color:var(--ink);font-size:17px}.sendbox .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}.sendbox label{font-size:13px;color:var(--mut);display:flex;flex-direction:column;gap:3px}.sendbox input{padding:9px;border:1.5px solid var(--bd);border-radius:9px;font:inherit;direction:ltr;text-align:left}.sendbox .lbl{font-weight:700;color:var(--ink);margin:10px 0 6px;display:block}.sendbox .brow{display:flex;gap:8px;flex-wrap:wrap}.sendbox .hint{font-size:12.5px;color:var(--mut);margin-top:6px}.toastx{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#0b2a66;color:#fff;padding:11px 18px;border-radius:12px;z-index:20;font-size:14px;max-width:90vw;text-align:center}.modal.on{display:flex}.modal .card{max-width:440px;text-align:center}
+.plans{display:flex;gap:10px;margin:14px 0}.plan{flex:1;border:2px solid var(--bd);border-radius:12px;padding:12px}.plan.best{border-color:var(--pri)}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:20px}
+@media print{
+ body{background:#fff}.noprint,header,footer{display:none!important}
+ main{margin:0;padding:0;max-width:none}.card{border:0;box-shadow:0;padding:0}.docwrap{background:#fff;padding:0}
+ #doc{box-shadow:none;width:auto;padding:0}@page{size:A4;margin:16mm}
+}
+</style>
+</head>
+<body>
+<header class="noprint">
+  <a class="logo" href="#" onclick="goHome();return false">
+    <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#fff"/><path d="M7 21c4-9 7-12 9-9s-3 9 1 8 4-3 8-6" fill="none" stroke="#1457e6" stroke-width="2.6" stroke-linecap="round"/></svg>
+    חתימה<span>למתווכים</span></a>
+  <nav class="topnav">
+    <a href="#how" onclick="goHome('how');return false">איך זה עובד</a>
+    <a href="#docs" onclick="goHome('docs');return false">מסמכים</a>
+    <a href="#pricing" onclick="goHome('pricing');return false">מחירים</a><a href="tel:0538243590">📞 תמיכה</a>
+  </nav>
+  <div class="row"><button class="trial" onclick="openLogin()">🔑 התחברות</button><button class="trial" onclick="openProfile()">👤 פרופיל המשרד</button><button class="trial" id="remBtn" style="display:none;background:#fff;color:#b42318" onclick="openApp()"></button><button class="trial" id="trial" onclick="showPay()"></button><button class="cta sm" onclick="openApp()">התחל עכשיו</button></div>
+</header>
+
+<div id="landing" class="noprint">
+ <section class="hero"><div class="wrap hero-in">
+  <div class="hero-txt">
+   <span class="badge">✦ מערכת חוזים וחתימות לעולם התיווך</span>
+   <h1>חוזים מוכנים לחתימה<br>תוך <u>דקה אחת</u>, מכל מקום</h1>
+   <p>עונים על כמה שאלות פשוטות, המערכת מנסחת את ההסכם, והלקוח חותם באצבע על המסך — בפגישה, ברכב או בטלפון. בלי ניירת, בלי תוכנה להתקין.</p>
+   <div class="row"><button class="cta" onclick="openApp()">התחל ניסיון חינם ←</button><button class="cta ghost" onclick="goHome('how')">איך זה עובד</button></div>
+   <ul class="ticks"><li>3 מסמכים ראשונים חינם</li><li>ללא כרטיס אשראי</li><li>פלט PDF ו-Word</li></ul>
+  </div>
+  <div class="hero-vis" aria-hidden="true">
+   <div class="paper"><div class="pl w60"></div><div class="pl"></div><div class="pl"></div><div class="pl w80"></div><div class="pl"></div><div class="pl w40"></div>
+    <div class="signline"><svg viewBox="0 0 160 50"><path d="M5 38c14-30 22-34 26-22s-8 26 4 24 12-10 24-16 10 8 20 4 20-14 30-8" fill="none" stroke="#1457e6" stroke-width="3" stroke-linecap="round"/></svg><small>חתימת הלקוח</small></div>
+    <span class="stamp">✓ נחתם</span></div>
+  </div>
+ </div></section>
+
+ <section class="strip"><div class="wrap strip-in">
+  <div><b>4</b><span>סוגי הסכמים</span></div><div><b>דקה</b><span>מהשאלון ועד חתימה</span></div><div><b>0</b><span>התקנות</span></div><div><b>PDF + Word</b><span>פורמטים לייצוא</span></div>
+ </div></section>
+
+ <section id="how" class="sec"><div class="wrap">
+  <h2 class="st">שלושה צעדים וזהו</h2><p class="ss">תהליך פשוט שמתאים גם למי שלא אוהב טכנולוגיה</p>
+  <div class="steps">
+   <div class="step"><i>1</i><h3>בוחרים מסמך</h3><p>הסכם בלעדיות או הזמנת שירותי תיווך.</p></div>
+   <div class="step"><i>2</i><h3>עונים על שאלות</h3><p>שאלון מודרך, שלב אחרי שלב. פרטי המתווך נשמרים ולא ממלאים אותם שוב.</p></div>
+   <div class="step"><i>3</i><h3>חותמים ושולחים</h3><p>הלקוח חותם על המסך או בקישור שנשלח אליו בוואטסאפ, SMS או מייל, והעותק החתום חוזר אליך בקישור.</p></div>
+  </div></div></section>
+
+ <section id="docs" class="sec alt"><div class="wrap">
+  <h2 class="st">כל המסמכים שמתווך צריך</h2><p class="ss">נוסחי יסוד בעברית, מותאמים לעבודה השוטפת</p>
+  <div class="tpls" id="lpTpls"></div></div></section>
+
+ <section class="sec"><div class="wrap">
+  <h2 class="st">למה מתווכים בוחרים בחתימה</h2><p class="ss">&nbsp;</p>
+  <div class="feats">
+   <div class="feat"><span>⚡</span><h3>מהיר</h3><p>חוזה שלם בדקות, לא בשעות של הקלדה ותיקונים.</p></div>
+   <div class="feat"><span>📱</span><h3>נוח בטלפון</h3><p>עובד מצוין בנייד: הלקוח חותם מול העיניים שלך.</p></div>
+   <div class="feat"><span>✍️</span><h3>חתימה על המסך</h3><p>חתימה ידנית של הלקוח שמוטמעת בתוך המסמך, עם חותמת תאריך ושעה.</p></div>
+   <div class="feat"><span>🧠</span><h3>שאלון חכם</h3><p>בדיקת שדות חובה ובדיקת תקינות ת.ז. לפני שמפיקים.</p></div>
+   <div class="feat"><span>🔐</span><h3>פרטיות</h3><p>הנתונים נשארים בדפדפן שלך ואינם נשלחים לשרת.</p></div>
+   <div class="feat"><span>🎨</span><h3>מראה מקצועי</h3><p>מסמך נקי ומסודר, בנוסח אחיד שמעביר אמינות ללקוח.</p></div>
+  </div></div></section>
+
+ <section id="pricing" class="sec alt"><div class="wrap">
+  <h2 class="st">מסלולים פשוטים</h2><p class="ss">מתחילים בחינם, משדרגים כשצריך</p>
+  <div class="plans2">
+   <div class="pl2"><h3>מתווך – בסיסי</h3><div class="pr">₪20<small> / חודש</small></div><ul><li>מתווך אחד</li><li>עד 25 הסכמים בחודש</li><li>כל סוגי ההסכמים</li><li>לוגו המשרד על המסמכים</li><li>PDF ו-Word</li></ul><button class="cta ghost" onclick="openApp()">התחל ניסיון</button></div>
+   <div class="pl2 best"><span class="tag">הכי משתלם</span><h3>מתווך – ללא הגבלה</h3><div class="pr">₪35<small> / חודש</small></div><ul><li>מתווך אחד</li><li>הסכמים ללא הגבלה</li><li>כל סוגי ההסכמים</li><li>לוגו המשרד על המסמכים</li><li>PDF ו-Word</li></ul><button class="cta" onclick="openApp()">התחל ניסיון</button></div>
+   <div class="pl2"><h3>משרד תיווך</h3><div class="pr">₪249<small> / חודש</small></div><ul><li>עד 10 מתווכים</li><li>חתימות והסכמים ללא הגבלה</li><li>כל סוגי ההסכמים</li><li>לוגו המשרד על המסמכים</li><li>PDF ו-Word</li></ul><button class="cta ghost" onclick="openApp()">התחל ניסיון</button></div>
+  </div>
+  <p class="fine">בתקופת הניסיון אפשר להפיק 3 מסמכים בחינם, בלי כרטיס אשראי. כל המחירים כוללים את כל סוגי ההסכמים. חיבור התשלום עדיין לא פעיל.</p>
+ </div></section>
+
+ <section class="final"><div class="wrap"><h2>מוכן לסגור את העסקה הבאה?</h2><p>3 מסמכים ראשונים חינם, בלי להזין כרטיס אשראי.</p><button class="cta inv" onclick="openApp()">התחל ניסיון חינם ←</button><p class="supline">שאלות? תמיכה בטלפון ובוואטסאפ: <a href="tel:0538243590">053-824-3590</a></p></div></section>
+</div>
+
+<main id="app" hidden></main>
+<a class="supfab noprint" href="https://wa.me/972538243590?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A2%D7%96%D7%A8%D7%94%20%D7%91%D7%90%D7%AA%D7%A8%20%D7%97%D7%AA%D7%99%D7%9E%D7%94%20%D7%9C%D7%9E%D7%AA%D7%95%D7%95%D7%9B%D7%99%D7%9D" target="_blank" rel="noopener" aria-label="תמיכה בוואטסאפ">💬 תמיכה</a>
+<footer class="noprint"><div class="supfoot">📞 תמיכה: <a href="tel:0538243590">053-824-3590</a> · <a href="https://wa.me/972538243590" target="_blank" rel="noopener">וואטסאפ</a></div><div class="legalrow"><a href="#privacy" onclick="openLegal('privacy');return false">מדיניות פרטיות</a> · <a href="#terms" onclick="openLegal('terms');return false">תנאי שימוש</a></div>התבניות הן נוסחי יסוד כלליים ואינן מהוות ייעוץ משפטי. מומלץ לאשר אותן מול עורך דין לפני שימוש.</footer>
+
+<div class="modal" id="prof"><div class="card" style="max-width:560px;text-align:right;max-height:90vh;overflow:auto"><h2>פרופיל המשרד</h2><p class="sub">ממלאים פעם אחת. נשמר במחשב ומופיע אוטומטית בכל מסמך, כולל הלוגו.</p><div class="grid" id="profBody"></div><div class="acct"><span>מנוי וחשבון:</span> <a href="#" onclick="openCancel();return false">ניהול וביטול מנוי</a></div><div class="nav"><span></span><button class="btn" onclick="closeProfile()">שמירה וסגירה</button></div></div></div><div class="card">
+  <h2>🚀 הגעת למגבלת תקופת הניסיון</h2>
+  <p class="sub">בתקופת הניסיון ניתן להפיק 3 מסמכים. להמשך — מנוי לברוקרים:</p>
+  <div class="plans">
+    <div class="plan"><b>בסיסי</b><br>₪20 / חודש<br><small>עד 25 הסכמים</small></div><div class="plan best"><b>ללא הגבלה</b><br>₪35 / חודש</div><div class="plan"><b>משרד</b><br>₪249 / חודש<br><small>עד 10 מתווכים</small></div>
+  </div>
+  <p class="hint">⚠️ מצב הדגמה: חיבור התשלום עדיין לא מחובר.</p>
+  <div class="row" style="justify-content:center">
+    <button class="btn" onclick="demoUnlock()">הדגמה: פתח מסמכים נוספים</button>
+    <button class="btn sec" onclick="$('#pay').classList.remove('on')">סגור</button>
+  </div>
+</div></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const B=x=>x&&String(x).trim()?`<b>${esc(x)}</b>`:'<b class="blank">__________</b>';
+const money=x=>x?`<b>${Number(x).toLocaleString('he-IL')} ₪</b>`:'<b class="blank">______ ₪</b>';
+const dateH=x=>{if(!x)return '<b class="blank">__/__/____</b>';const [y,m,d]=x.split('-');return `<b>${d}/${m}/${y}</b>`};
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>ymd(new Date());
+const LIMIT=3;
+/* אחסון בטוח – אם הדפדפן חוסם localStorage, נשמור בזיכרון */
+const mem={};
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return mem[k]??null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){mem[k]=String(v)}}};
+
+/* ---------- שדות משותפים ---------- */
+const personFields=(p,who)=>[
+  {k:p+'Name',l:`שם מלא של ${who}`,req:1},
+  {k:p+'Id',l:'תעודת זהות',t:'id',req:1},
+  {k:p+'Phone',l:'טלפון',t:'tel',req:1},
+  {k:p+'Addr',l:'כתובת מגורים',full:1}
+];
+const excl=[['yes','בלעדיות'],['no','ללא בלעדיות']];
+
+/* ---------- תבניות ---------- */
+const TEMPLATES={
+};
+
+const nl=x=>esc(x).replace(/\n/g,'<br>');
+const T=x=>x&&String(x).trim()?`<b>${nl(x)}</b>`:'<b class="blank">__________</b>';
+
+/* ---- תבניות נוספות ---- */
+const addMonths=(iso,n)=>{if(!iso)return '';const [y,m,d]=iso.split('-').map(Number);const e=new Date(y,m-1+Number(n||0),d-1);return e.getFullYear()+'-'+String(e.getMonth()+1).padStart(2,'0')+'-'+String(e.getDate()).padStart(2,'0')};
+const fullName=(a,b)=>((a||'')+' '+(b||'')).trim();
+TEMPLATES.exclusive={
+  icon:'🔒',title:'הסכם בלעדיות לשיווק נכס',docTitle:v=>`הסכם בלעדיות לשיווק נכס – ${v.dealType==='השכרה'?'השכרה':'מכירה'}`,desc:'הסכם בלעדיות בכתב לפי חוק המתווכים במקרקעין, עם בחירת תקופה',
+  groups:[
+   {name:'פרטי הלקוח (בעל הנכס)',fields:[
+     {k:'cFirst',l:'שם פרטי',req:1},{k:'cLast',l:'שם משפחה',req:1},
+     {k:'cId',l:'תעודת זהות',t:'id',req:1},{k:'cPhone',l:'טלפון',t:'tel',req:1},
+     {k:'cAddr',l:'כתובת מגורים (רחוב, מספר, עיר)',req:1,full:1},
+     {k:'cEmail',l:'אימייל',t:'email',full:1,ph:'לא חובה'}]},
+   {name:'בעלים נוסף (אם הנכס בבעלות משותפת)',fields:[
+     {k:'c2First',l:'שם פרטי',ph:'אם אין – השאר ריק'},{k:'c2Last',l:'שם משפחה'},
+     {k:'c2Id',l:'תעודת זהות',t:'id'},{k:'c2Addr',l:'כתובת מגורים'}]},
+   {name:'פרטי הנכס',fields:[
+     {k:'pAddr',l:'כתובת הנכס',req:1,full:1,props:1},
+     {k:'pBlock',l:'גוש / חלקה / תת-חלקה',full:1,ph:'לא חובה'},
+     {k:'pRooms',l:'מספר חדרים',t:'number'},{k:'pSize',l:'שטח במ״ר',t:'number'},
+     {k:'ptype',l:'סוג הנכס',t:'select',opts:[['מגורים','דירת מגורים'],['אחר','אחר (מסחרי / מגרש / אחר)']],def:'מגורים',rerender:1,hint:'בדירת מגורים הבלעדיות מוגבלת בחוק ל-6 חודשים לכל היותר'},
+     {k:'dealType',l:'סוג העסקה',t:'select',opts:[['מכירה','מכירה'],['השכרה','השכרה']],def:'מכירה',rerender:1,show:()=>!S.preset},
+     {k:'price',l:v=>v.dealType==='השכרה'?'שכר דירה חודשי מבוקש (₪)':'מחיר מבוקש (₪)',t:'number',req:1}]},
+   {name:'תקופת הבלעדיות ודמי התיווך',fields:[
+     {k:'start',l:'תחילת הבלעדיות',t:'date',def:today(),req:1},
+     {k:'months',l:'תקופת הבלעדיות',t:'select',def:'6',opts:v=>v.ptype==='אחר'?[1,2,3,4,5,6,9,12,18,24].map(n=>[String(n),n+' חודשים']):[1,2,3,4,5,6].map(n=>[String(n),n===1?'חודש אחד':n+' חודשים'])},
+     {k:'endInfo',t:'info',fn:v=>{const e=addMonths(v.start,v.months);return e?`📅 הבלעדיות מסתיימת ביום <b>${dateH(e).replace(/<[^>]+>/g,'')}</b>`:''}},
+     {k:'pct',l:v=>v.dealType==='השכרה'?'דמי תיווך (מספר חודשי שכירות)':'דמי תיווך (% ממחיר העסקה)',t:'number',def:'2',req:1,step:'0.1'},
+     {k:'vatMode',l:'מע״מ על דמי התיווך',t:'select',def:'extra',opts:[['extra','לא כולל מע״מ (המע״מ יתווסף)'],['incl','כולל מע״מ']]},
+     {k:'tail',l:'תקופת הגנה אחרי סיום (חודשים)',t:'select',def:'3',opts:[['0','ללא'],['1','חודש'],['2','חודשיים'],['3','3 חודשים'],['6','6 חודשים']]},
+     {k:'duties',l:'פעולות שיווק שהמתווך מתחייב לבצע',t:'textarea',full:1,def:'פרסום הנכס באתרי מודעות מרכזיים\nצילום מקצועי של הנכס\nקיום סיורים וביקורי קונים בתיאום עם הבעלים\nדיווח שבועי לבעל הנכס על פניות והצעות'},
+     {k:'payDays',l:'תשלום דמי התיווך תוך (ימים מחתימת ההסכם)',t:'number',def:'7'},
+     {k:'notes',l:'הערות והתניות נוספות (יופיעו בהסכם)',t:'textarea',full:1,ph:'לא חובה – למשל: דמי התיווך ישולמו במזומן, פינוי הנכס עד תאריך מסוים וכו׳'}]}
+  ],
+  signers:[['client','הלקוח','cName'],['client2','בעלים נוסף','c2Name','c2First']],
+  clauses:v=>{
+   const sale=v.dealType!=='השכרה',res=v.ptype!=='אחר',end=addMonths(v.start,v.months);
+   const c2=(v.c2First||'').trim()?` וכן ${B(fullName(v.c2First,v.c2Last))}, ת.ז. ${B(v.c2Id)}, מרח׳ ${B(v.c2Addr)} (ביחד ולחוד: "<b>הלקוח</b>")`:'';
+   const feeTxt=sale?`<b>${B(v.pct)}%</b> (מהמחיר הכולל של הנכס)`:`<b>${B(v.pct)} חודשי שכירות</b>`;
+   const out=[
+   ['הזמנת שירותי תיווך והצדדים',`הסכם זה נערך בהתאם לחוק המתווכים במקרקעין, התשנ״ו-1996 (להלן: "<b>החוק</b>"), ונחתם ביום ${dateH(v.start)}. ${B(v.cName)}, ת.ז. ${B(v.cId)}, מרח׳ ${B(v.cAddr)}, טלפון ${B(v.cPhone)}${v.cEmail?`, דוא״ל ${B(v.cEmail)}`:''}${c2} (להלן: "<b>הלקוח</b>") מזמין בזאת שירותי תיווך מקרקעין מ${B(v.bName)}, בעל/ת רישיון תיווך במקרקעין מס' ${B(v.bLic)}${v.bAddr?`, מרח׳ ${B(v.bAddr)}`:''}, טלפון ${B(v.bPhone)} (להלן: "<b>משרד התיווך</b>"), באמצעות המתווך שפרטיו מפורטים לעיל ו/או כל מתווך מורשה אחר מטעם משרד התיווך (כולם ביחד: "<b>המתווך</b>"), על מנת לקבל שירותי תיווך לצורך <b>${sale?'מכירה':'השכרה'}</b> של הנכס המפורט להלן.`],
+   ['הנכס והצהרות הלקוח',`הנכס נשוא הסכם זה: ${B(v.pAddr)}${v.pBlock?`, גוש/חלקה ${B(v.pBlock)}`:''}${v.pRooms?`, ${B(v.pRooms)} חדרים`:''}${v.pSize?`, בשטח של כ-${B(v.pSize)} מ״ר`:''} (להלן: "<b>הנכס</b>"). הלקוח מצהיר כי הוא המחזיק החוקי ובעל מלוא הזכויות בנכס ו/או שהוא מוסמך מטעם בעלי הזכויות בנכס לצורך ${sale?'מכירת':'השכרת'} הנכס, וכי ההסכם נחתם על ידי כל בעלי הזכויות בו. כמו כן מצהיר הלקוח כי אין לו הסכם תיווך בתוקף עם מתווך אחר לגבי הנכס.`],
+   ['מתן בלעדיות',`הלקוח מעניק למתווך זכות <b>בלעדית</b> לשווק את הנכס ל<b>${sale?'מכירה':'השכרה'}</b>, למשך <b>${B(v.months)} חודשים</b>, מיום ${dateH(v.start)} ועד ליום ${dateH(end)} (להלן: "<b>תקופת הבלעדיות</b>"). בתקופת הבלעדיות לא יתקשר הלקוח עם מתווך אחר בקשר לנכס.${res?' הצדדים מאשרים כי הנכס הוא דירת מגורים, וכי תקופת הבלעדיות אינה עולה על 6 חודשים כמתחייב מהחוק.':''}`],
+   ['מחיר מבוקש',`המחיר ${sale?'המבוקש לנכס':'המבוקש לשכר דירה חודשי'} הוא ${money(v.price)}. המחיר אינו מחייב את הלקוח, והמחיר הסופי ייקבע במשא ומתן.`],
+   ['התחייבויות המתווך',`בתקופת הבלעדיות יפעל המתווך בנאמנות ובמאמץ סביר לשיווק הנכס, ויבצע לפחות את הפעולות הבאות:<br>${T(v.duties)}<br>המתווך ידווח ללקוח על כל הצעה שהתקבלה.`],
+   ['התחייבות לתשלום דמי תיווך',`הלקוח מצהיר בזאת כי ביקש מהמתווך לפעול למציאת ${sale?'רוכשים':'שוכרים'} לנכס, ומתחייב לשלם למתווך את דמי התיווך מיד עם חתימת הסכם מחייב ו/או התחייבות אחרת לביצוע עסקה (המוקדם מביניהם), בינו לבין כל גורם אשר הנכס הוצג בפניו ו/או שנודע לו עליו מהמתווך (או ממי מטעמו, בין ישירות ובין על ידי צד ג'), או שהגיע ללקוח כתוצאה מפעולות המתווך, וזאת לכל המאוחר בתוך <b>${B(v.payDays||'7')} ימים</b> מיום חתימת ההסכם או ההתחייבות כאמור.`],
+   ['דמי התיווך',`דמי התיווך המוסכמים הם כדלקמן: ${sale?'במכירה':'בהשכרה'}: סך של ${feeTxt}. ${v.vatMode==='incl'?'דמי התיווך כוללים מע״מ כחוק':'לכל תשלום כאמור יתווסף מע״מ לפי שיעורו כחוק'} (להלן: "<b>דמי התיווך</b>").`],
+   ['הגורם היעיל',`מוסכם כי די במסירת פרטי הנכס ללקוחות המתווך על מנת שהמתווך יחשב הגורם היעיל בעסקה ויהיה זכאי לדמי התיווך, בכפוף להוראות החוק.`],
+   ['חובת שיתוף ועדכון',`הלקוח מתחייב ליידע ולשתף את המתווך בכל התפתחות בעסקה או במשא ומתן שיתבצע בינו לבין כל גורם אשר הנכס הוצג בפניו ו/או שנודע לו עליו מהמתווך ו/או מי מטעמו (בין ישירות ובין על ידי צד ג'). מובהר בזאת כי גם אם הלקוח בחר שלא לשתף את המתווך במהלכי העסקה כאמור, הלקוח יחויב בתשלום דמי התיווך.`],
+   ['היקף ההזמנה',`הזמנת שירותי התיווך מתייחסת לכל עסקה שתיעשה ביחס לנכס ו/או לחלקים ממנו, גם אם תבוצע עסקה במחיר שונה מהמחיר המבוקש, ולכל עסקה שתתפתח מהזמנה זו.`],
+   ['תקופת הגנה',Number(v.tail)>0
+     ?`אם בתוך ${B(v.tail)} חודשים מתום תקופת הבלעדיות ייחתם הסכם בנכס עם ${sale?'קונה':'שוכר'} שהוצג ללקוח על ידי המתווך במהלך תקופת הבלעדיות, יהיה המתווך זכאי לדמי תיווך כאמור. בתוך 7 ימים מתום תקופת הבלעדיות ימסור המתווך ללקוח, בכתב, רשימת הגורמים שהוצג להם הנכס.`
+     :'לא נקבעה תקופת הגנה לאחר תום תקופת הבלעדיות, ודמי תיווך יהיו כאמור רק בגין עסקה שנחתמה בתקופת הבלעדיות.'],
+   ['חובת גילוי והמלצה לייעוץ',`המתווך יגלה ללקוח כל מידע מהותי הידוע לו על הנכס ועל העסקה, וכן כל עניין אישי שיש לו בעסקה. הלקוח מאשר שהומלץ לו על ידי המתווך להסתייע בשירותי עורך דין ו/או כל גורם מקצועי אחר לפי העניין והצורך במהלך העסקה, ומצהיר כי כל פרטי הנכס שהועברו למתווך נמסרו על ידו והם מלאים ונכונים.`],
+   ];
+   if((v.notes||'').trim())out.push(['הערות והתניות נוספות',`הצדדים הסכימו על ההערות וההתניות הבאות, והן חלק בלתי נפרד מהסכם זה:<br>${T(v.notes)}`]);
+   out.push(['העתק ואישור',`ההסכם נחתם ב-2 עותקים, ועותק חתום נמסר לכל צד. הצדדים מאשרים כי קראו והבינו את ההסכם, כי תקופת הבלעדיות ודמי התיווך נקבעו בהסכמה ובמפורש, וכי לא ניתנה להם כל הבטחה מחוץ להסכם זה.`]);
+   out.push(['הוראות כלליות',`בהסכם זה לשון יחיד משמעותה גם לשון רבים ולהיפך, ולשון זכר משמעותה גם לשון נקבה ולהיפך, הכול לפי העניין. שינוי בהסכם ייעשה בכתב ובחתימת הצדדים. הודעות יישלחו לכתובות ולמספרי הטלפון הנקובים בהסכם. הסמכות המקומית לדון בכל מחלוקת תהיה לבתי המשפט המוסמכים לפי דין.`]);
+  return out;}
+};
+
+TEMPLATES.order={
+  icon:'📝',title:'הזמנת שירותי תיווך – מכירת נכס',docTitle:()=>'הזמנת שירותי תיווך – מכירת נכס',desc:'הלקוח מזמין שירותי תיווך למכירת הנכס שלו',
+  groups:[
+   {name:'פרטי הלקוח (בעל הנכס)',fields:[
+     {k:'cFirst',l:'שם פרטי',req:1},{k:'cLast',l:'שם משפחה',req:1},
+     {k:'cId',l:'תעודת זהות',t:'id',req:1},{k:'cPhone',l:'טלפון',t:'tel',req:1},
+     {k:'cAddr',l:'כתובת מגורים (רחוב, מספר, עיר)',req:1,full:1}]},
+   {name:'פרטי הנכס ודמי התיווך',fields:[
+     {k:'pAddr',l:'כתובת הנכס',req:1,full:1,props:1},
+     {k:'pBlock',l:'גוש / חלקה / תת-חלקה',full:1,ph:'לא חובה'},
+     {k:'pRooms',l:'מספר חדרים',t:'number'},{k:'pSize',l:'שטח במ״ר',t:'number'},
+     {k:'price',l:'מחיר מבוקש (₪)',t:'number',req:1},
+     {k:'pct',l:'דמי תיווך (% מהמחיר הכולל של הנכס)',t:'number',def:'2',req:1,step:'0.1'},
+     {k:'vatMode',l:'מע״מ על דמי התיווך',t:'select',def:'extra',opts:[['extra','לא כולל מע״מ (המע״מ יתווסף)'],['incl','כולל מע״מ']]},
+     {k:'start',l:'תאריך ההזמנה',t:'date',def:today(),req:1},
+     {k:'notes',l:'הערות והתניות נוספות (יופיעו בהסכם)',t:'textarea',full:1,ph:'לא חובה'}]}
+  ],
+  signers:[['client','הלקוח','cName']],
+  clauses:v=>{
+   const out=[
+   ['פרטי הצדדים והנכס',`<b>הלקוח:</b> ${B(v.cName)}, ת.ז. ${B(v.cId)}, מרח׳ ${B(v.cAddr)}, טלפון ${B(v.cPhone)}.<br><b>משרד התיווך / המתווך:</b> ${B(v.bName)}, רישיון תיווך במקרקעין מס' ${B(v.bLic)}${v.bAddr?`, מרח׳ ${B(v.bAddr)}`:''}, טלפון ${B(v.bPhone)}.<br><b>הנכס:</b> ${B(v.pAddr)}${v.pBlock?`, גוש/חלקה ${B(v.pBlock)}`:''}${v.pRooms?`, ${B(v.pRooms)} חדרים`:''}${v.pSize?`, בשטח של כ-${B(v.pSize)} מ״ר`:''}. מחיר מבוקש: ${money(v.price)}.`],
+   ['הזמנת השירות',`הלקוח מזמין בזאת שרותי תיווך מקרקעין מ${B(v.bName)} (להלן: "משרד התיווך") באמצעות המתווך שפרטיו מפורטים לעיל ו/או כל מתווך מורשה אחר מטעם משרד התיווך (כולם ביחד יקראו להלן: "המתווך"), על מנת לקבל שרותי תיווך לצורך מכירה של הנכס המפורט לעיל (להלן: "הנכס").`],
+   ['הצהרת הלקוח',`הלקוח מצהיר בזאת כי הוא המחזיק החוקי ובעל מלוא הזכויות בנכס ו/או שהינו מוסמך מטעם בעלי הזכויות בנכס לצורך מכירת הנכס.`],
+   ['התחייבות לתשלום',`הלקוח מצהיר בזאת כי ביקש מהמתווך לפעול למציאת רוכשים לנכס ומתחייב לשלם למתווך את דמי התיווך מיד עם חתימת הסכם מחייב ו/או התחייבות אחרת לביצוע עסקה (המוקדם מבניהם), בינו לבין כל גורם אשר הנכס הוצג בפניו ו/או שנודע לו עליו מהמתווך (או ממי מטעמו, בין ישירות ובין ע"י צד ג'), או שהגיע ללקוח כתוצאה מפעולות המתווך, וזאת לכל המאוחר בתוך 7 (שבעה) ימים מיום חתימת ההסכם או ההתחייבות כאמור.`],
+   ['דמי התיווך',`דמי התיווך המוסכמים הם כדלקמן:<br>במכירה: סך של <b>${B(v.pct)}%</b> [מהמחיר הכולל של הנכס].<br>${v.vatMode==='incl'?'דמי התיווך כוללים מע״מ כחוק':'לכל תשלום כאמור לעיל יתווסף מע״מ לפי שיעורו כחוק'} (להלן: "דמי התיווך").`],
+   ['הגורם היעיל',`מוסכם כי די במסירת פרטי הנכס ללקוחות המתווך על מנת שהמתווך יחשב הגורם היעיל בעסקה ויהיה זכאי לדמי התיווך.`],
+   ['חובת עדכון',`הלקוח מתחייב ליידע ולשתף את המתווך בכל התפתחות בעסקה או במשא ומתן שיתבצע בינו לבין כל גורם אשר הנכס הוצג בפניו ו/או שנודע לו עליו מהמתווך ו/או מי מטעמו (בין ישירות ובין ע"י צד ג'). מובהר בזאת, כי גם אם הלקוח בחר שלא לשתף את המתווך במהלכי העסקה כאמור, הלקוח יחויב בתשלום דמי התיווך.`],
+   ['היקף ההזמנה',`הזמנת שירותי התיווך מתייחסת לכל עסקה שתעשה ביחס לנכס ו/או לחלקים ממנו גם אם תבוצע עסקה במחיר שונה מהמחיר המבוקש, ולכל עסקה שתתפתח מהזמנה זו.`],
+   ['נכונות הפרטים',`הלקוח מצהיר כי כל הפרטים של הנכס שהועברו למתווך, נמסרו על ידו והם מלאים ונכונים.`],
+   ['איחור בתשלום',`ככל שדמי התיווך לא ישולמו במועד כמפורט לעיל, ישלם הלקוח למתווך בנוסף הפרשי הצמדה בהתאם למדד המחירים לצרכן בצירוף ריבית מצטברת של 2% לחודש מיום ביצוע העסקה ועד ליום התשלום בפועל. זאת בצירוף כל ההוצאות שיהיו למתווך עקב אי-תשלום במועד.`]
+   ];
+   if((v.notes||'').trim())out.push(['הערות והתניות נוספות',`<b>${nl(v.notes)}</b>`]);
+   out.push(['לשון ההסכם',`החוזה נרשם בלשון זכר מטעמי נוחות בלבד, אך הוא מתייחס לשני המינים. כמו כן, לשון יחיד משמעותה גם לשון רבים ולהיפך, הכל לפי העניין.`]);
+   return out;}
+};
+
+TEMPLATES.buyer={
+  icon:'🧭',title:'הזמנת שירותי תיווך – קונה/שוכר',desc:'פרטי המזמין/נה, התחייבות לדמי תיווך ורשימת הנכסים שהוצגו',
+  docTitle:()=>'טופס הזמנת שירותי תיווך – קונה/שוכר',
+  groups:[
+   {name:'פרטי המזמין/נה',fields:[
+     {k:'cFirst',l:'שם פרטי',req:1},{k:'cLast',l:'שם משפחה',req:1},
+     {k:'cId',l:'תעודת זהות',t:'id',req:1},{k:'cPhone',l:'טלפון',t:'tel',req:1},
+     {k:'cAddr',l:'כתובת',req:1,full:1}]},
+   {name:'נכסים שהוצגו ודמי תיווך',fields:[
+     {k:'shown',l:'כתובות הנכסים שהמתווך הראה',t:'textarea',full:1,props:1,ph:'כתובת אחת בכל שורה, למשל:\nהרצל 12, תל אביב\nבן גוריון 5, חיפה',hint:'לא חובה – אפשר להוסיף כמה כתובות שרוצים, כל כתובת בשורה חדשה'},
+     {k:'pct',l:'שכר טרחה במקרה של רכישה (%)',t:'number',def:'2',req:1,step:'0.1'},
+     {k:'vatMode',l:'מע״מ על שכר הטרחה',t:'select',def:'extra',opts:[['extra','לא כולל מע״מ (המע״מ יתווסף)'],['incl','כולל מע״מ']]},
+     {k:'start',l:'תאריך',t:'date',def:today(),req:1},
+     {k:'remind',l:'🔔 להזכיר לי לחזור אל הקונה בעוד',t:'select',def:'7',opts:[['0','בלי תזכורת'],['2','יומיים'],['3','3 ימים'],['7','שבוע'],['14','שבועיים'],['30','חודש']],hint:'התזכורת תופיע בדף הבית: מה עם הקונה …?'},
+     {k:'notes',l:'הערות (יופיעו בהסכם)',t:'textarea',full:1,ph:'לא חובה'}]}
+  ],
+  signers:[['client','המזמין/נה','cName']],
+  pre:v=>`<b>פרטי המזמין/נה (להלן: "הלקוח"):</b><br>שם מלא: ${B(v.cName)} &nbsp; ת.ז.: ${B(v.cId)}<br>כתובת: ${B(v.cAddr)} &nbsp; טלפון: ${B(v.cPhone)}<br><b>אל:</b> ${B(v.bName)}, רישיון תיווך מס' ${B(v.bLic)}, טלפון ${B(v.bPhone)} (להלן: "המתווך")`,
+  post:v=>{const list=String(v.shown||'').split('\n').map(s=>s.trim()).filter(Boolean);
+   const parts=[];if(list.length)parts.push(`<b>הנכסים שהוצגו:</b><br>${list.map((a,i)=>`${i+1}. <b>${esc(a)}</b>`).join('<br>')}`);if((v.notes||'').trim())parts.push(`<b>הערות:</b><br>${T(v.notes)}`);return parts.join('<br><br>')},
+  clauses:v=>[
+   ['','אני החתום/ה מבקש/ת בזה כי תפעלו בשמי ועבורי למציאת נכס כמפורט להלן. התחייבותי זו הינה לתשלום דמי תיווך בסכום המצויין מטה, מיד לאחר חתימת הסכם מחייב לרכישה/שכירת נכס מקרקעין.'],
+   ['','הנני מצהיר/ה כי הנכס המצויין מטה הוצע לי לראשונה על ידי משרדכם.'],
+   ['',`ככל שתיחתם עסקה כלשהי ביחס לנכס, בכל דרך שהיא, לרבות אם הלקוח פנה בעצמו ו/או באמצעות מי מטעמו (בין ישירות ובין ע״י צד ג׳) לבעל הנכס, הלקוח עדיין יהיה מחויב בתשלום מלוא דמי התיווך למתווך, וזאת אף אם העסקה תבוצע ע"י צדדים אחרים מטעמו ו/או עם כל צד לו מסר הלקוח פרטים בקשר לנכס, ו/או אם הנכס ירשם על שם אחרים מטעמו.`],
+   ['',`הלקוח מאשר שנמסר לו ע"י המתווך כי בטרם יתקשר בעסקה כלשהי ביחס לנכס, יהיה עליו לבדוק בעצמו את כל הפרטים הנוגעים לנכס, לרבות את כל הפרטים המהותיים, התכנוניים והמשפטיים, וכי הומלץ לו על ידי המתווך להסתייע בשירותי עורך דין ו/או כל גורם מקצועי אחר לפי העניין והצורך במהלך העסקה.`],
+   ['','הריני מאשר/ת ומצהיר/ה בזה כי אתם הייתם הגורם המרכזי שהביא להתקשרות ביני ובין בעלי הנכס וכי אם וככל שיהא נכס שברצוני לרכוש ו/או לשכור, תחול עלי החובה להתייעץ עם בעלי מקצוע שונים, לרבות עו"ד ו/או מהנדס וכן לבדוק בעצמי ברשויות השונות את הזכויות בנכס, לרבות מצבו המשפטי ו/או הפיסי ו/או התכנוני.'],
+   ['',`מוסכם כי שכר טרחתכם יעמוד על ${B(v.pct)}% ${v.vatMode==='incl'?'כולל מע"מ':'בצרוף מע"מ'} מכל עסקה בה ארכוש נכס, או בגובה דמי של חודש אחד, ${v.vatMode==='incl'?'כולל מע"מ':'בצרוף מע"מ'}, בגין הסכם שכירות.`],
+   ['',`ככל שדמי התיווך לא ישולמו במועד כמפורט לעיל, ישלם הלקוח למתווך בנוסף הפרשי הצמדה בהתאם למדד המחירים לצרכן בצירוף ריבית מצטברת של 2% לחודש מיום ביצוע העסקה ועד ליום התשלום בפועל. זאת בצירוף כל ההוצאות שיהיו למתווך עקב אי-תשלום במועד.`],
+   ['','הנני מתחייב/ת שלא למסור כל מידע לכל צד ג\' שהוא ביחס למידע שקבלתי מכם, אלא לשם קיום העסקה על ידי ו/או מטעמי ותוך התחייבות מלאה לתשלום דמי התיווך כאמור בהתחייבות זו.'],
+   ['','מוסכם כי די במסירת פרטי הנכס על מנת שהמתווך יחשב הגורם היעיל בעסקה ויהיה זכאי לדמי התיווך. בפרט, הלקוח מסכים כי גם אם יקבל מידע על הנכס ממקור אחר כלשהו, או כי גם אם הייתה לו הכרות קודמת עם הנכס או בעליו, הדבר לא יגרע מזכאות המתווך לדמי התיווך.']
+  ]
+};
+
+TEMPLATES.coop={
+  icon:'🤝',title:'הסכם שיתוף פעולה בין מתווכים',desc:'שיתוף פעולה וחלוקת עמלה בין מתווך הקונה למתווך המוכר',
+  docTitle:()=>'הסכם שיתוף פעולה בין מתווכים',
+  groups:[
+   {name:'פרטי המתווך השני (השותף)',fields:[
+     {k:'p2Name',l:'שם מלא / שם המשרד',req:1,full:1},
+     {k:'p2Lic',l:'מספר רישיון תיווך',req:1},{k:'p2Id',l:'ת.ז. / ח.פ.',req:1},
+     {k:'p2Phone',l:'טלפון',t:'tel',req:1},{k:'p2Email',l:'אימייל',t:'email',ph:'לא חובה'},
+     {k:'p2Addr',l:'כתובת',full:1,ph:'לא חובה'}]},
+   {name:'הנכס והסכם',fields:[
+     {k:'pAddr',l:'כתובת הנכס',req:1,full:1,props:1},
+     {k:'coopType',l:'סוג שיתוף הפעולה',t:'select',def:'pool',rerender:1,opts:[['pool','קופה משותפת'],['other','סוג אחר']]},
+     {k:'coopOther',l:'פרט את סוג שיתוף הפעולה',req:1,full:1,show:()=>S.v.coopType==='other',ph:'למשל: חלוקה של 60% / 40%'},
+     {k:'start',l:'תאריך ההסכם',t:'date',def:today(),req:1},
+     {k:'otherPeriod',l:'תקופת התקשרות אחרת (אם הוסכם)',ph:'לא חובה – למשל: 60 יום מיום חתימת ההסכם',full:1},
+     {k:'notes',l:'הערות והתניות נוספות (יופיעו בהסכם)',t:'textarea',full:1,ph:'לא חובה'}]}
+  ],
+  signers:[['b',v=>'המתווך השותף','p2Name']],
+  clauses:v=>{
+   const kind=v.coopType==='other'?(v.coopOther||''):'קופה משותפת';
+   
+   const out=[
+   ['',`הסכם שיתוף פעולה זה נערך ונחתם ביום ${dateH(v.start)}, בין ${B(v.bName)}, בעל/ת רישיון תיווך במקרקעין מס' ${B(v.bLic)}${v.bAddr?`, מרח׳ ${B(v.bAddr)}`:''}, טלפון ${B(v.bPhone)}, לבין ${B(v.p2Name)}, בעל/ת רישיון תיווך במקרקעין מס' ${B(v.p2Lic)}, ת.ז./ח.פ. ${B(v.p2Id)}${v.p2Addr?`, מרח׳ ${B(v.p2Addr)}`:''}, טלפון ${B(v.p2Phone)}${v.p2Email?`, דוא״ל ${B(v.p2Email)}`:''} (להלן: "<b>הצדדים</b>"), בקשר עם הנכס שכתובתו ${B(v.pAddr)} (להלן: "<b>הנכס</b>"). אחד הצדדים מייצג את המוכר/בעל הנכס (להלן: "<b>מתווך המוכר</b>"), והצד השני מייצג את הקונה (להלן: "<b>מתווך הקונה</b>").`],
+   ['',`כל אחד מהצדדים מצהיר ומתחייב בזאת כדלקמן:<br>2.1 למלא אחר הסכם זה, על כל הוראותיו בתום לב, בנאמנות, במקצועיות בהגינות ובשקיפות מלאה לצורך שיתוף פעולה פורה.<br>2.2 הוא בעל רישיון תיווך בתוקף, אשר ניתן כדין במדינת ישראל ומורשה לעסוק בתיווך מקרקעין בהתאם להוראות כל דין, וכי ככל שיכול שינוי כלשהו באמור, הוא יעדכן את הצד השני באופן מידי, דבר שיביא הסכם זה לסיומו.<br>2.3 להחתים את לקוחותיו על הזמנת שירותי תיווך בהתאם להוראות הדין, לרבות בהתאם לחוק המתווכים במקרקעין, תשנ"ו-1996 ולתקנות המתווכים במקרקעין (פרטי הזמנה בכתב), תשנ"ז- 1997.<br>2.4 האחריות לגביית דמי התיווך מהלקוחות תחול על כל צד בנפרד.`],
+   ['',`דמי התיווך ו/או כל עמלה אחרת אשר יגבו מהקונה והמוכר, יחולקו בין מתווך הקונה למתווך המוכר באופן הבא (להלן: "<b>העמלה</b>"):<br><b>${esc(kind)}</b>`],
+   ['','בהתאם לתנאים המפורטים בהסכם זה, ככל שצד אחד יהיה חייב בתשלום לצד השני, יעביר צד זה את התשלום תוך 14 ימים מיום חתימה על הסכם מכר ו/או התחייבות לביצוע עסקה (המוקדם מבניהם) וזאת כנגד חשבונית מס כחוק. מובהר כי לכל תשלום יתווסף מע״מ כחוק.'],
+   ['','ככל וצד ייתן הנחה ללקוחו, יופחת סכום ההנחה מחלקו של אותו צד בעמלה אלא אם סוכם אחרת בין הצדדים מראש ובכתב.'],
+   ['','מוסכם כי די במסירת הפרטים על הנכס ו/או הלקוח על מנת שהצדדים יחלקו בדמי התיווך כמפורט בסעיף 3 לעיל.'],
+   ['','ביקורים בנכס יתואמו ע"י מתווך המוכר ו/או מי מטעמו בלבד.'],
+   ['','כל קשר עם בעל הנכס / הקונה, או נציגיהם (לרבות העברת כל פניה), יהיה באמצעות המתווך המייצג הרלוונטי בלבד.'],
+   ['','הצדדים לא ימסרו לכל צד שלישי פרטים אודות שיתוף הפעולה (לרבות עצם שיתוף הפעולה), ולא ימסרו לכל צד שלישי פרטים אודות הקונה, הנכס או בעל הנכס, ולא יבצעו כל פרסום ביחס לנכס בשום מקור פרסומי, אלא אם הצד הרלוונטי נתן הסכמתו לכך מראש ובכתב.'],
+   ['',`הסכם זה יהיה בתוקף החל ממועד חתימתו ועד לתום תקופת הבלעדיות בנכס (ככל שקיימת תקופה כאמור), או עם פרסום הנכס ברבים על ידי בעל הנכס (או מי מטעמו), או למשך תקופה אחרת ככל שיקבעו כך הצדדים (להלן: "<b>תקופת ההתקשרות</b>").${(v.otherPeriod||'').trim()?` התקופה שהוסכמה: ${T(v.otherPeriod)}.`:''}`],
+   ['','למען הסר ספק, הצדדים ימשיכו להיות חייבים בשיתוף פעולה בנוגע למתעניינים שהנכס הוצג בפניהם כתוצאה או במסגרת הסכם זה, גם לאחר סיומו של ההסכם.'],
+   ['','אם אחד מהצדדים יצרף מטעמו מתווך / גורם נוסף, ללא הסכמת הצד השני, אותו צד והגורם הנוסף ייחשבו כצד אחד לעניין חלוקת העמלה, וזאת מבלי לגרוע מהזכויות הנתונות לצד השני בהתאם להוראות הסכם זה והוראות כל דין.'],
+   ['','מבלי לגרוע מהאמור, במשך תקופת ההתקשרות, מתווך הקונה לא יפנה לבעל הנכס, ומתווך המוכר לא יפנה לקונה, בהצעות לעסקאות אחרות.'],
+   ['','במידה וצד כלשהו יפר הוראות הסכם זה, יהא חייב הצד המפר לשלם לצד הנפגע פיצויים מוסכמים בסך העמלה שהצד הנפגע היה צריך לקבל כאמור בסעיף 3 לעיל.'],
+   ['','מסמך זה יביא לסיומה של כל התחייבות קודמת/קיימת בין הצדדים הסותרת התחייבויותיהם עפ"י הסכם זה.']
+   ];
+   if((v.notes||'').trim())out.push(['',`<b>הערות והתניות נוספות:</b><br>${T(v.notes)}`]);
+   out.push(['','בהסכם זה לשון יחיד משמעותה גם לשון רבים']);
+   return out;}
+};
+
+const BROKER_GROUP={name:'פרופיל המשרד – ממלאים פעם אחת',fields:[
+ {k:'bName',l:'שם המתווך / המשרד',req:1},{k:'bLic',l:'מספר רישיון תיווך',req:1},
+ {k:'bPhone',l:'טלפון',t:'tel',req:1},{k:'bEmail',l:'אימייל',t:'email'},{k:'bAddr',l:'כתובת המשרד',full:1,ph:'לא חובה'},{k:'bBase',l:'כתובת האתר שלך (לקישורי חתימה)',full:1,ph:'https://...',hint:'אם האתר כבר מפורסם, הכתובת נלקחת אוטומטית.'},{k:'bLogo',t:'logo',full:1}],broker:1};
+
+/* ---------- מצב ---------- */
+const S={tpl:null,step:0,v:{},sigs:{}};
+try{Object.assign(S.v,JSON.parse(store.get('broker')||'{}'))}catch(e){}
+const steps=()=>S.tpl?[...(S.needProfile?[{type:'broker',g:BROKER_GROUP}]:[]),...TEMPLATES[S.tpl].groups.map(g=>({type:'group',g})),{type:'preview'}]:[];
+const docsUsed=()=>Number(store.get('docsUsed')||0);
+const monthKey=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+const docLog=()=>{try{return JSON.parse(store.get('docLog')||'[]')}catch(e){return[]}};
+function logDoc(tpl){const a=docLog();a.push({m:monthKey(),t:tpl});store.set('docLog',JSON.stringify(a.slice(-2000)))}
+function monthStats(){const a=docLog().filter(x=>x.m===monthKey());const by={};a.forEach(x=>by[x.t]=(by[x.t]||0)+1);return{n:a.length,by}}
+const addDays=(iso,n)=>{const d=new Date(iso+'T00:00:00');d.setDate(d.getDate()+Number(n));return ymd(d)};
+const daysBetween=(a,b)=>Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/864e5);
+const fmtD=iso=>String(iso).split('-').reverse().join('/');
+const buyers=()=>{try{return JSON.parse(store.get('buyers')||'[]')}catch(e){return[]}};
+const setBuyers=a=>store.set('buyers',JSON.stringify(a.slice(-300)));
+function saveBuyer(v){const n=Number(v.remind);if(!(n>0))return;const a=buyers();a.push({id:Date.now(),name:fullName(v.cFirst,v.cLast),phone:v.cPhone||'',shown:String(v.shown||'').split('\n').map(s=>s.trim()).filter(Boolean),start:v.start||today(),next:addDays(today(),n),status:'open'});setBuyers(a)}
+function buyerAct(id,act){let a=buyers();const b=a.find(x=>x.id===id);if(!b)return;if(act==='done')b.status='done';else if(act==='snooze')b.next=addDays(today(),3);else if(act==='del')a=a.filter(x=>x.id!==id);setBuyers(a);updRem();if(!S.tpl)render()}
+const dueCount=()=>buyers().filter(b=>b.status==='open'&&b.next<=today()).length;
+function updRem(){const el=document.getElementById('remBtn');if(!el)return;const n=dueCount();el.style.display=n?'':'none';el.textContent=n===1?'🔔 תזכורת אחת':'🔔 '+n+' תזכורות'}
+function remindersHTML(){const all=buyers().filter(b=>b.status==='open');if(!all.length)return'';const t=today(),due=all.filter(b=>b.next<=t),later=all.filter(b=>b.next>t);
+ const row=b=>{const ago=daysBetween(b.start,t),sh=b.shown||[];return `<div class="rem"><div class="remtxt"><b>מה עם הקונה ${esc(b.name)}?</b><small>הוזמן לפני ${ago} ימים${sh.length?` · הוצגו לו ${sh.length} נכסים (${esc(sh[0])}${sh.length>1?' ועוד':''})`:''}${b.next>t?` · תזכורת ב-${fmtD(b.next)}`:''}</small></div><div class="remact">${b.phone?`<a class="btn sec sm" href="tel:${esc(b.phone)}">📞 התקשר</a>`:''}<button class="btn sm" onclick="buyerAct(${b.id},'done')">✓ טופל</button><button class="btn sec sm" onclick="buyerAct(${b.id},'snooze')">⏰ בעוד 3 ימים</button><button class="linkbtn" onclick="buyerAct(${b.id},'del')">הסר</button></div></div>`};
+ return `<div class="remcard"><h3>${due.length?`🔔 תזכורות לקונים (${due.length})`:'🔔 אין תזכורות להיום'}</h3>${due.map(row).join('')}${later.length?`<details><summary>קונים במעקב (${later.length})</summary>${later.map(row).join('')}</details>`:''}</div>`}
+
+const BKEYS=['bName','bLic','bPhone','bEmail','bAddr','bCity','bLogo','bBase'];
+function saveBroker(){const b={};BKEYS.forEach(x=>b[x]=S.v[x]||'');store.set('broker',JSON.stringify(b))}
+const profileOk=()=>['bName','bLic','bPhone'].every(k=>String(S.v[k]||'').trim());
+function loadLogo(file){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=Math.min(1,400/im.width,160/im.height);const c=document.createElement('canvas');c.width=Math.round(im.width*m);c.height=Math.round(im.height*m);c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.v.bLogo=c.toDataURL('image/png');saveBroker();refreshLogo()};im.src=r.result};r.readAsDataURL(file)}
+function rmLogo(){S.v.bLogo='';saveBroker();refreshLogo()}
+function refreshLogo(){document.querySelectorAll('.logoPrev').forEach(e=>e.innerHTML=S.v.bLogo?`<img src="${S.v.bLogo}" alt="">`:'אין לוגו')}
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.logo&&t.files&&t.files[0])loadLogo(t.files[0])});
+function openProfile(){$('#profBody').innerHTML=BROKER_GROUP.fields.map(fieldHTML).join('');$('#prof').classList.add('on')}
+function closeProfile(){$('#prof').classList.remove('on');if(!$('#app').hidden&&!S.tpl)render()}
+function updTrial(){const left=Math.max(0,LIMIT-docsUsed());$('#trial').textContent=left>0?`תקופת ניסיון: נותרו ${left} מסמכים`:'שדרג למנוי';updRem();}
+function openLogin(){
+  closeLogin();const m=document.createElement('div');m.className='modal on';m.id='loginModal';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
+  m.innerHTML=`<div class="card" style="max-width:420px;text-align:right"><h2 style="margin-top:0">🔑 התחברות</h2><p class="sub">בגרסה הזו אין עדיין חשבונות עם שם משתמש וסיסמה. ההסכמים, הלקוחות והפרופיל שלך שמורים בדפדפן הזה, ולכן אפשר להיכנס ישר.</p><div class="note">התחברות עם חשבון אישי, שמירה בענן ובכל מכשיר תתווסף יחד עם המנוי.</div><div class="hint" style="margin-top:10px">צריך עזרה? <a href="tel:0538243590">053-824-3590</a> · <a href="https://wa.me/972538243590" target="_blank" rel="noopener">וואטסאפ</a></div><div class="nav"><button class="btn sec" onclick="closeLogin()">סגור</button><button class="btn" onclick="closeLogin();openApp()">כניסה לאפליקציה ←</button></div></div>`;
+  document.body.appendChild(m);
+}
+function closeLogin(){const e=document.getElementById('loginModal');if(e)e.remove()}const LEGAL_UPD='22.12.2026';
+const LEGAL_BIZ='<p class="todo">פרטי בעל/ת האתר – להשלמה לפני פרסום: שם העסק, מספר עוסק מורשה / ח.פ., כתובת, כתובת דוא״ל.</p>';
+const LEGAL={
+ privacy:{title:'מדיניות פרטיות',body:`<p><small>עודכן לאחרונה: ${LEGAL_UPD}</small></p>${LEGAL_BIZ}
+ <h3>1. כללי</h3>
+ <p>מדיניות זו מסבירה כיצד האתר "חתימה למתווכים" (להלן: "<b>האתר</b>" או "<b>השירות</b>") מטפל במידע. השימוש באתר מהווה הסכמה למדיניות זו. הנוסח כתוב בלשון זכר מטעמי נוחות בלבד, ופונה לכל המינים. המדיניות נערכת בהתאם לחוק הגנת הפרטיות, התשמ״א-1981 ולתקנותיו (להלן: "<b>חוק הגנת הפרטיות</b>").</p>
+ <h3>2. מי משתמש באתר, ומי אחראי על המידע</h3>
+ <p>האתר מיועד למתווכי מקרקעין ("<b>המשתמש</b>"). המשתמש מזין באתר פרטים של לקוחותיו ("<b>הלקוחות</b>") כדי להפיק עבורם הסכמים. לגבי פרטי הלקוחות, המשתמש הוא הגורם שקובע את מטרות השימוש במידע ואת אופן השימוש בו, ובמונחי חוק הגנת הפרטיות הוא בעל המאגר. האתר מספק לו כלי טכנולוגי בלבד.</p>
+ <h3>3. איזה מידע מעורב בשירות</h3>
+ <ul>
+ <li><b>פרטי המשרד:</b> שם, מספר רישיון תיווך, טלפון, דוא״ל, כתובת ולוגו.</li>
+ <li><b>פרטי לקוחות:</b> שם, תעודת זהות, טלפון, כתובת, דוא״ל, וכן כתובות נכסים ופרטי עסקה.</li>
+ <li><b>הסכמים וחתימות:</b> ההסכמים שהופקו, החתימות שנחתמו עליהם, ותאריך ושעת החתימה כפי שנרשמו במכשיר.</li>
+ <li><b>תזכורות:</b> פרטי קונים במעקב והמועד שנקבע לחזור אליהם.</li>
+ <li><b>פנייה לתמיכה:</b> מה שהמשתמש בוחר למסור בשיחה או בהודעה לתמיכה.</li></ul>
+ <h3>4. היכן המידע נשמר</h3>
+ <p>בגרסה הנוכחית של השירות המידע שבסעיף 3 נשמר <b>בדפדפן של המשתמש, במכשיר שלו בלבד</b>, ואינו נשלח לשרתי האתר ואינו נשמר בהם. משמעות הדבר: (א) מחיקת נתוני הדפדפן, שימוש בדפדפן אחר או במכשיר אחר, יביאו לכך שהמידע לא יהיה זמין; (ב) האבטחה הפיזית והלוגית של המכשיר, ובכלל זה סיסמה, עדכוני אבטחה ושימוש במחשב משותף, היא באחריות המשתמש. אם ישתנה אופן השמירה, למשל מעבר לשמירה בענן, תעודכן מדיניות זו מראש ותינתן על כך הודעה באתר.</p>
+ <h3>5. קישורים לחתימה ולעותק חתום</h3>
+ <p>האתר מאפשר ליצור קישור שבו משובצים תוכן המסמך ופרטי הצדדים, ובכלל זה תעודת זהות. הקישור אינו נשמר בשרת. כל מי שמחזיק בקישור יכול לקרוא את המסמך. לכן יש לשלוח קישור רק ללקוח הרלוונטי, באמצעי שליחה שהמשתמש סומך עליו, ולא לפרסמו.</p>
+ <h3>6. מטרות השימוש</h3>
+ <p>המידע משמש אך ורק להפקת הסכמים, לחתימה עליהם, לשליחתם, לארכיון ולתזכורות של המשתמש, ולמתן תמיכה. האתר אינו משתמש במידע לדיוור פרסומי, ואינו מוכר מידע לצדדים שלישיים.</p>
+ <h3>7. שיתוף מידע עם אחרים</h3>
+ <ul>
+ <li><b>שליחה בהודעה:</b> שליחת קישור או קובץ במייל, ב-SMS או בוואטסאפ נעשית מהמכשיר של המשתמש ובאמצעות האפליקציות שלו. תנאי השימוש ומדיניות הפרטיות של אותם שירותים חלים על ההודעות שנשלחות דרכם.</li>
+ <li><b>סליקת תשלומים:</b> כאשר יופעל מנוי בתשלום, התשלום יתבצע באמצעות ספק סליקה חיצוני מורשה. פרטי כרטיס האשראי יימסרו לספק הסליקה בלבד ולא יישמרו באתר.</li>
+ <li><b>דרישה חוקית:</b> מידע יימסר לרשות מוסמכת רק אם נדרש כך לפי דין, ובמידה שהאתר מחזיק בו.</li></ul>
+ <h3>8. עוגיות וכלי מעקב</h3>
+ <p>האתר אינו משתמש כיום בעוגיות מעקב, בכלי ניתוח או בפרסום. נעשה שימוש באחסון המקומי של הדפדפן אך ורק לשמירת הנתונים של המשתמש, כמתואר בסעיף 4.</p>
+ <h3>9. שמירה ומחיקה</h3>
+ <p>המשתמש שולט במידע השמור בדפדפן שלו, ויכול למחוק לקוחות, כתובות והסכמים מתוך האתר, או למחוק את כל נתוני האתר דרך הגדרות הדפדפן. קובץ גיבוי שהמשתמש הוריד מכיל את הנתונים שלעיל, כולל פרטי לקוחות, ושמירתו והשמדתו באחריות המשתמש.</p>
+ <h3>10. חובות המשתמש כלפי לקוחותיו</h3>
+ <p>המשתמש אחראי כלפי לקוחותיו לכל הנדרש לפי חוק הגנת הפרטיות לגבי פרטיהם, ובכלל זה: לאסוף ולשמור רק מידע הנחוץ למטרה; ליידע את הלקוח מראש בדבר מטרות איסוף המידע ושימושיו (סעיף 11 לחוק); להגן על המידע בהתאם לתקנות אבטחת מידע; לטפל בבקשות עיון ותיקון של לקוחותיו; ולבדוק אם חלה עליו חובת רישום מאגר מידע או חובה אחרת לפי החוק. האתר אינו מחליף חובות אלה.</p>
+ <h3>11. זכויותיך</h3>
+ <p>לפי חוק הגנת הפרטיות לכל אדם זכות לעיין במידע עליו המוחזק במאגר, ולבקש לתקן או למחוק מידע שאינו נכון, שלם, ברור או מעודכן. מאחר שהמידע שבאתר נשמר במכשיר המשתמש, בקשות של לקוחות של משתמש יופנו אל המשתמש עצמו. בקשות הנוגעות למידע שנמסר לאתר בפנייה לתמיכה אפשר להפנות לפרטי הקשר שבסעיף 14.</p>
+ <h3>12. קטינים</h3>
+ <p>השירות מיועד לבעלי רישיון תיווך, ואינו מיועד לקטינים.</p>
+ <h3>13. שינויים במדיניות</h3>
+ <p>ייתכנו עדכונים במדיניות זו. הנוסח המעודכן יפורסם באתר עם תאריך העדכון. שינוי מהותי באופן שמירת המידע יפורסם באתר לפני כניסתו לתוקף.</p>
+ <h3>14. יצירת קשר</h3>
+ <p>לשאלות ולפניות בנושא פרטיות: טלפון ווואטסאפ <a href="tel:0538243590">053-824-3590</a>.</p>`},
+ terms:{title:'תנאי שימוש',body:`<p><small>עודכן לאחרונה: ${LEGAL_UPD}</small></p>${LEGAL_BIZ}
+ <h3>1. כללי</h3>
+ <p>תנאי שימוש אלה חלים על השימוש באתר "חתימה למתווכים" ובשירותיו (להלן: "<b>האתר</b>" או "<b>השירות</b>"), המופעלים על ידי בעל/ת האתר (להלן: "<b>ספק השירות</b>"). הכניסה לאתר והשימוש בו מהווים הסכמה לתנאים אלה ולמדיניות הפרטיות. מי שאינו מסכים לתנאים, נבקש שלא ישתמש באתר. הנוסח כתוב בלשון זכר מטעמי נוחות בלבד, ופונה לכל המינים.</p>
+ <h3>2. השירות</h3>
+ <p>האתר הוא כלי טכנולוגי המיועד למתווכי מקרקעין, ומאפשר להפיק מסמכים (כגון הסכם בלעדיות, הזמנת שירותי תיווך והסכם שיתוף פעולה בין מתווכים), לחתום עליהם באופן אלקטרוני, לשלוח אותם ולנהל אותם. ספק השירות אינו צד להסכמים שמופקים באתר, אינו מתווך מקרקעין, אינו מעניק ייעוץ משפטי או מקצועי, ואינו אחראי לעסקאות שבין המשתמש ללקוחותיו.</p>
+ <h3>3. זכאות לשימוש</h3>
+ <p>השירות מיועד למתווכים בעלי רישיון תיווך בתוקף לפי חוק המתווכים במקרקעין, התשנ״ו-1996, ולמי שפועל מטעמם. המשתמש מצהיר כי הוא בגיר, כי יש לו רישיון בתוקף וכי הפרטים שמסר באתר נכונים. המשתמש אחראי לעדכן את ספק השירות אם הרישיון הופקע או הושעה.</p>
+ <h3>4. נוסחי ההסכמים</h3>
+ <p>הנוסחים שבאתר הם נוסחי יסוד כלליים. הם אינם מהווים ייעוץ משפטי ואינם מתאימים בהכרח לכל מקרה. באחריות המשתמש לבדוק, לפני שימוש, שהנוסח מתאים לנסיבות העסקה, לדין החל ולרצון הצדדים, ולהתאים אותו במידת הצורך. חוק המתווכים במקרקעין והתקנות לפיו, וכן דינים אחרים, עשויים להשתנות, ובאחריות המשתמש להישאר מעודכן. ספק השירות רשאי לעדכן את הנוסחים מעת לעת, אך אינו מתחייב לעדכן הסכמים שכבר הופקו.</p>
+ <h3>5. חתימה אלקטרונית</h3>
+ <p>החתימה באתר היא חתימה אלקטרונית רגילה המתבצעת בציור על גבי המסך, בלווית תאריך ושעה כפי שנרשמו במכשיר. היא אינה חתימה אלקטרונית מאובטחת או מאושרת כמשמעותן בחוק חתימה אלקטרונית, התשס״א-2001. משקלה הראייתי של חתימה כזו, בכל הליך, נתון להכרעת בית המשפט, ואין התחייבות כי תתקבל בכל עניין ובכל מסגרת. מומלץ שהמשתמש ישמור עותק חתום ויבחן, בעסקאות מהותיות, אם נדרש אמצעי חתימה או אימות נוסף.</p>
+ <h3>6. אחריות המשתמש</h3>
+ <ul>
+ <li>המשתמש אחראי לנכונות הפרטים שהוא מזין ולתוכן ההסכמים שהוא מפיק ושולח.</li>
+ <li>המשתמש יקבל מלקוחותיו את ההסכמות והמידע הנדרשים לפי הדין לפני שימוש בפרטיהם באתר, וימלא את חובותיו לפי חוק הגנת הפרטיות, כמפורט במדיניות הפרטיות.</li>
+ <li>המשתמש לא ישתמש באתר לכל מטרה בלתי חוקית, לרמאות או להטעיה, לא יפגע בפעולתו התקינה של האתר ולא ינסה לעקוף מגבלות שימוש.</li>
+ <li>המשתמש אחראי לאבטחת המכשיר שלו ולשמירה על קישורי החתימה, כמפורט במדיניות הפרטיות.</li></ul>
+ <h3>7. מנוי ותשלום</h3>
+ <ul>
+ <li><b>מסלולים ומחירים:</b> מסלולי המנוי ומחיריהם מפורסמים באתר. המחירים בשקלים חדשים <span class="todo">[כולל / לא כולל מע״מ – להשלמה]</span>.</li>
+ <li><b>תקופת ניסיון:</b> ניתן להפיק 3 מסמכים ללא תשלום. לאחר מכן נדרש מנוי להמשך שימוש.</li>
+ <li><b>חיוב וחידוש:</b> המנוי מתחדש מדי חודש באופן אוטומטי, עד לביטולו, ובכל חידוש יחויב המשתמש במחיר המסלול שבחר.</li>
+ <li><b>ביטול:</b> המשתמש רשאי לבטל את המנוי בכל עת, בהודעה לתמיכה, והביטול ייכנס לתוקף בסוף תקופת החיוב השוטפת. החזרים יינתנו בהתאם להוראות חוק הגנת הצרכן, התשמ״א-1981 ולהוראות כל דין.</li>
+ <li><b>שינוי מחירים:</b> שינוי במחיר או בתכולת מסלול יפורסם באתר ויחול על תקופות חיוב עתידיות, לאחר מתן הודעה סבירה מראש.</li>
+ <li><b>אי תשלום:</b> אי תשלום במועד עלול לגרום להגבלת הגישה לשירות עד להסדרת התשלום.</li></ul>
+ <h3>8. שמירת מידע וגיבוי</h3>
+ <p>המידע שבאתר נשמר בדפדפן של המשתמש, כמפורט במדיניות הפרטיות. באחריות המשתמש לגבות את המידע באופן קבוע באמצעות אפשרות "גיבוי נתונים". ספק השירות אינו אחראי לאובדן מידע שנגרם מניקוי נתוני הדפדפן, החלפת מכשיר, תקלה במכשיר או כל סיבה אחרת שאינה בשליטתו.</p>
+ <h3>9. קניין רוחני</h3>
+ <p>האתר, עיצובו, הקוד, הטקסטים והתבניות הם קניינו של ספק השירות או של בעלי הזכויות בהם. המשתמש מקבל רישיון אישי, מוגבל, שאינו ניתן להעברה ושאינו בלעדי להשתמש בשירות לצורכי עבודת התיווך שלו, למשך תקופת המנוי. אין להעתיק, להפיץ, למכור או לפרסם את האתר או חלקים ממנו. המסמכים שהמשתמש מפיק הם שלו, והוא רשאי להשתמש בהם לצורכי עסקיו.</p>
+ <h3>10. זמינות השירות</h3>
+ <p>השירות ניתן כמות שהוא (AS IS) וכפי שהוא זמין. ספק השירות ישתדל לספק שירות תקין, אך אינו מתחייב לפעולה רציפה וללא תקלות. ייתכנו הפסקות לצורך תחזוקה ושדרוג, וכן תקלות שאינן בשליטתו.</p>
+ <h3>11. הגבלת אחריות</h3>
+ <p>במידה המרבית המותרת לפי הדין, ספק השירות לא יישא באחריות לנזק עקיף, תוצאתי, מיוחד או מקרי, לרבות אובדן רווחים, אובדן עסקאות או אובדן מידע, הנובע מהשימוש באתר או מאי היכולת להשתמש בו, ובכלל זה מתוקף חוזה שהופק באתר או מאי-תוקפו. מבלי לגרוע מהאמור, אחריותו הכוללת של ספק השירות, ככל שתיקבע, תוגבל לסכום ששילם המשתמש בעד השירות ב-12 החודשים שקדמו לאירוע. אין באמור כדי לפטור מאחריות שלא ניתן להגבילה לפי דין.</p>
+ <h3>12. שיפוי</h3>
+ <p>המשתמש ישפה את ספק השירות בגין כל תביעה, דרישה או נזק, לרבות הוצאות משפט סבירות, שיוגשו על ידי צד שלישי ונובעים משימוש המשתמש בשירות בניגוד לתנאים אלה או לדין, או מפרטים שהזין בלא הסמכה.</p>
+ <h3>13. השעיה והפסקת שירות</h3>
+ <p>ספק השירות רשאי להשעות או להפסיק את גישתו של משתמש שהפר את התנאים או את הדין, או שלא שילם. המשתמש רשאי להפסיק להשתמש בשירות בכל עת, בכפוף לסעיף 7.</p>
+ <h3>14. פרטיות</h3>
+ <p>הטיפול במידע מוסדר במדיניות הפרטיות, שהיא חלק בלתי נפרד מתנאים אלה.</p>
+ <h3>15. שינוי התנאים</h3>
+ <p>ספק השירות רשאי לעדכן תנאים אלה. הנוסח המעודכן יפורסם באתר עם תאריך העדכון. המשך שימוש לאחר העדכון מהווה הסכמה לנוסח המעודכן. שינוי מהותי לרעת המשתמש יחול על חיובים עתידיים בלבד, לאחר הודעה סבירה מראש.</p>
+ <h3>16. דין וסמכות שיפוט</h3>
+ <p>על תנאים אלה יחול הדין הישראלי בלבד. סמכות השיפוט הבלעדית בכל עניין הנוגע לשימוש באתר תהיה לבתי המשפט המוסמכים <span class="todo">[בעיר – להשלמה]</span>, בכפוף לדינים שאינם ניתנים להתניה, ובכלל זה בעניין צרכנים.</p>
+ <h3>17. יצירת קשר</h3>
+ <p>תמיכה ופניות: טלפון ווואטסאפ <a href="tel:0538243590">053-824-3590</a>.</p>`}
+};function openLegal(k){
+  const d=LEGAL[k];if(!d)return;closeLegal();
+  const m=document.createElement('div');m.className='modal on';m.id='legalModal';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
+  m.innerHTML=`<div class="card legal" style="max-width:640px;text-align:right;max-height:88vh;overflow:auto"><h2 style="margin-top:0">${d.title}</h2>${d.body}<div class="nav"><span></span><button class="btn" onclick="closeLegal()">סגור</button></div></div>`;
+  document.body.appendChild(m);
+}
+function closeLegal(){const e=document.getElementById('legalModal');if(e)e.remove()}function hasConsent(){try{const c=JSON.parse(store.get('consent')||'null');return !!c&&c.v===LEGAL_UPD}catch(e){return false}}
+function askConsent(cb){
+  closeConsent();window._consentCb=cb;
+  const m=document.createElement('div');m.className='modal on';m.id='consentModal';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
+  m.innerHTML=`<div class="card" style="max-width:440px;text-align:right"><h2 style="margin-top:0">לפני שנתחיל</h2><p class="sub">כדי להשתמש באתר יש לאשר את תנאי השימוש ואת מדיניות הפרטיות.</p>
+  <label class="chk"><input type="checkbox" id="cAgree" onchange="document.getElementById('cGo').disabled=!this.checked"><span>קראתי ואני מסכים/ה ל<a href="#terms" onclick="openLegal('terms');return false">תנאי השימוש</a> ול<a href="#privacy" onclick="openLegal('privacy');return false">מדיניות הפרטיות</a></span></label>
+  <div class="nav"><button class="btn sec" onclick="closeConsent()">ביטול</button><button class="btn" id="cGo" disabled onclick="acceptConsent()">המשך ←</button></div></div>`;
+  document.body.appendChild(m);
+}
+function closeConsent(){const e=document.getElementById('consentModal');if(e)e.remove()}
+function acceptConsent(){
+  if(!document.getElementById('cAgree').checked)return;
+  store.set('consent',JSON.stringify({v:LEGAL_UPD,t:Date.now()}));
+  const cb=window._consentCb;closeConsent();if(cb)cb();
+}function openCancel(){
+  closeCancel();const m=document.createElement('div');m.className='modal on';m.id='cancelModal';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
+  const msg=encodeURIComponent('שלום, אני מבקש/ת לבטל את המנוי שלי באתר חתימה למתווכים.');
+  m.innerHTML=`<div class="card" style="max-width:440px;text-align:right"><h2 style="margin-top:0">ניהול וביטול מנוי</h2><p class="sub">אפשר לבטל בכל עת. הביטול נכנס לתוקף בסוף תקופת החיוב השוטפת, ועד אז השירות ממשיך לפעול כרגיל.</p><div class="note">אם עדיין לא התחלת מנוי בתשלום, אין צורך לבטל כלום.</div><p class="hint" style="margin-top:10px">לביטול, שלח/י הודעה לתמיכה ונטפל בבקשה:</p><div class="brow"><a class="btn" style="text-decoration:none" href="https://wa.me/972538243590?text=${msg}" target="_blank" rel="noopener">💬 בקשת ביטול בוואטסאפ</a><a class="btn sec" style="text-decoration:none" href="tel:0538243590">📞 053-824-3590</a></div><div class="nav"><span></span><button class="btn sec" onclick="closeCancel()">סגור</button></div></div>`;
+  document.body.appendChild(m);
+}
+function closeCancel(){const e=document.getElementById('cancelModal');if(e)e.remove()}function showPay(){$('#pay').classList.add('on')}
+function demoUnlock(){store.set('docsUsed','0');updTrial();$('#pay').classList.remove('on')}
+
+/* ת"ז ישראלית */
+function validId(id){id=String(id||'').replace(/\D/g,'');if(id.length<5||id.length>9)return false;id=id.padStart(9,'0');let s=0;for(let i=0;i<9;i++){let n=+id[i]*(i%2+1);if(n>9)n-=9;s+=n}return s%10===0}
+
+/* ---------- רינדור ---------- */
+function render(){
+  const app=$('#app');if(S.signMode){app.innerHTML=signViewHTML();initPads();return}
+  if(!S.tpl){
+    app.innerHTML=`<div class="card"><h1>מה נכין היום?</h1><p class="sub">לחיצה אחת על התפקיד של הלקוח, והטופס המתאים נפתח.</p>
+    ${profileOk()?'':`<div class="banner"><span>💡 מלא את פרופיל המשרד פעם אחת (שם, רישיון, לוגו) ולא תצטרך להקליד אותו שוב.</span><button class="btn sec" onclick="openProfile()">פרופיל המשרד</button></div>`}
+    ${remindersHTML()}
+    ${(()=>{const s=monthStats(),mn=new Date().toLocaleDateString('he-IL',{month:'long',year:'numeric'});const det=Object.entries(s.by).map(([k,c])=>`${TEMPLATES[k]?TEMPLATES[k].title:k}: ${c}`).join(' · ');return `<div class="mstat"><div class="num">${s.n}</div><div><b>הסכמים שהוחתמו ב${mn}</b><small>${det||'עדיין לא הוחתם הסכם החודש'}</small></div></div>`})()}
+    <div class="duo">
+     <div class="big"><h2>🔒 הסכם בלעדיות</h2><p>הלקוח נותן לך בלעדיות לשיווק הנכס שלו</p><div class="two"><button class="role" onclick="pick('exclusive',{dealType:'מכירה'})">🏠 מוכר</button><button class="role" onclick="pick('exclusive',{dealType:'השכרה'})">🔑 משכיר</button></div></div>
+     <div class="big"><h2>🧭 הזמנת שירותי תיווך</h2><p>הלקוח מזמין אותך למכור נכס, או לרכוש נכס שהצגת לו</p><div class="two"><button class="role" onclick="pick('order',{dealType:'מכירה'})">🏠 מוכר</button><button class="role" onclick="pick('buyer',{dealType:'מכירה'})">🛒 קונה / שוכר</button></div></div>
+     <div class="big"><h2>🤝 שיתוף פעולה בין מתווכים</h2><p>הסכם חלוקת דמי תיווך עם מתווך אחר</p><div class="two"><button class="role" onclick="pick('coop')">צור הסכם</button></div></div></div>${archiveHTML()}<div>
+    </div></div>`;
+    return;
+  }
+  const st=steps(),cur=st[S.step],n=st.length;
+  const pct=Math.round((S.step+1)/n*100);
+  let h=`<div class="noprint"><div class="progress"><i style="width:${pct}%"></i></div><div class="plabel">שלב ${S.step+1} מתוך ${n} · ${TEMPLATES[S.tpl].title}</div></div>`;
+  if(cur.type==='preview'){h+=previewHTML()}
+  else{
+    const g=cur.g;
+    g.fields.forEach(f=>{if(S.v[f.k]===undefined&&f.def!==undefined&&f.def!=='')S.v[f.k]=f.def});
+    h+=`<div class="card"><h2>${g.name}</h2><p class="sub">מלא את הפרטים — שדות עם <span style="color:var(--bad)">*</span> הם חובה.</p><div class="grid">${clientsBar(g)}${g.fields.filter(f=>!f.show||f.show(S.v)).map(fieldHTML).join('')}</div>
+    <div class="nav"><button class="btn sec" onclick="back()">חזרה</button><button class="btn" onclick="next()">${S.step===n-2?'צור את המסמך ←':'המשך ←'}</button></div></div>`;
+  }
+  app.innerHTML=h;
+  if(cur.type==='preview')initPads();
+}
+/* ---------- ארכיון הסכמים, טיוטות וגיבוי ---------- */
+const fmtDT=ms=>new Date(ms).toLocaleString('he-IL',{dateStyle:'short',timeStyle:'short'});
+const docsList=()=>{try{return JSON.parse(store.get('docs')||'[]')}catch(e){return[]}};
+function saveDoc(){if(S.signMode)return;
+  if(!S.tpl||!S.v)return;
+  const nm=fullName(S.v.cFirst,S.v.cLast)||S.v.p2Name||'';
+  if(!nm&&S.step===0)return;
+  if(!S.docId)S.docId='d'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+  const v=Object.assign({},S.v);BKEYS.forEach(k=>delete v[k]);
+  const last=steps().length-1,status=S.step>=last?(allSigned()?'נחתם':'מוכן לחתימה'):'טיוטה';
+  const a=docsList().filter(d=>d.id!==S.docId);
+  a.unshift({id:S.docId,tpl:S.tpl,preset:!!S.preset,v,k:S.strokes||{},times:S.sigTimes||{},step:S.step,status,name:nm,counted:!!S.counted,upd:Date.now()});
+  try{store.set('docs',JSON.stringify(a.slice(0,40)))}catch(e){try{store.set('docs',JSON.stringify(a.slice(0,10)))}catch(e2){}}
+}
+function openDoc(id){
+  const d=docsList().find(x=>x.id===id);if(!d||!TEMPLATES[d.tpl])return;
+  const b={};BKEYS.forEach(x=>b[x]=S.v[x]);S.v=Object.assign(b,d.v);S.tpl=d.tpl;S.preset=!!d.preset;S.needProfile=!profileOk();
+  S.sigs=d.sigs||{};S.strokes=d.k||{};rebuildSigs();S.sigTimes=d.times||{};S.docId=d.id;S.signLink='';S.counted=!!d.counted;S.sentAsk=true;S.step=Math.min(d.step,steps().length-1);
+  render();scrollTo(0,0);
+}
+function dupDoc(id){
+  const d=docsList().find(x=>x.id===id);if(!d||!TEMPLATES[d.tpl])return;
+  const b={};BKEYS.forEach(x=>b[x]=S.v[x]);S.v=Object.assign(b,d.v);S.tpl=d.tpl;S.preset=!!d.preset;S.needProfile=!profileOk();
+  S.sigs={};S.strokes={};S.sigTimes={};S.docId=null;S.counted=false;S.sentAsk=false;S.step=0;if('start' in S.v)S.v.start=today();
+  render();scrollTo(0,0);flash('הועתק כהסכם חדש. עדכן את מה שהשתנה');
+}
+function delDoc(id){const a=docsList(),d=a.find(x=>x.id===id);if(!d||!confirm('למחוק את ההסכם של '+(d.name||'לקוח ללא שם')+' מהרשימה?'))return;store.set('docs',JSON.stringify(a.filter(x=>x.id!==id)));render()}
+function archiveHTML(){
+  const a=docsList();let h='';
+  if(a.length){
+    const show=S.allDocs?a:a.slice(0,5);
+    h+=`<div class="arch"><h3>📁 ההסכמים שלי (${a.length})</h3>`+show.map(d=>`<div class="arow"><div class="ainfo"><b>${esc(TEMPLATES[d.tpl]?TEMPLATES[d.tpl].title:d.tpl)}</b><small>${esc(d.name||'ללא שם')} · ${new Date(d.upd).toLocaleDateString('he-IL')}</small></div><span class="abadge ${d.status==='נחתם'?'ok':d.status==='טיוטה'?'dr':''}">${d.status}</span><div class="abtns"><button class="btn sec" onclick="openDoc('${d.id}')">${d.status==='טיוטה'?'המשך':'פתח'}</button><button class="btn sec" onclick="dupDoc('${d.id}')">שכפל</button><button class="btn sec" onclick="copyDocLink('${d.id}')" title="העתק קישור להסכם">🔗 קישור</button><button class="xdel" aria-label="מחק הסכם" title="מחק" onclick="delDoc('${d.id}')">✕</button></div></div>`).join('')+(a.length>5?`<button class="linkbtn" onclick="S.allDocs=!S.allDocs;render()">${S.allDocs?'הצג פחות':'הצג את כל ההסכמים'}</button>`:'')+`</div>`;
+  }
+  return h+`<div class="backrow"><span>💾 הנתונים נשמרים בדפדפן הזה בלבד.</span><button class="linkbtn" onclick="exportData()">גיבוי נתונים</button><label>שחזור מגיבוי<input type="file" accept="application/json" hidden onchange="importData(this.files[0])"></label></div>`;
+}
+const DKEYS=['broker','docLog','props','buyers','clients','docs'];
+function exportData(){
+  const o={app:'chatima',ver:1,at:new Date().toISOString(),data:{}};
+  DKEYS.forEach(k=>{const x=store.get(k);if(x!=null)o.data[k]=x});
+  saveFile(new File([JSON.stringify(o)],'גיבוי-חתימה-'+today()+'.json',{type:'application/json'}));
+  flash('הגיבוי ירד. שמור אותו במקום בטוח – הוא מכיל פרטי לקוחות ות.ז.');
+}
+function importData(file){
+  if(!file)return;const r=new FileReader();
+  r.onload=()=>{try{
+    const o=JSON.parse(r.result);if(o.app!=='chatima'||!o.data)throw 0;
+    if(!confirm('השחזור יחליף את הפרופיל, הלקוחות וההסכמים השמורים בדפדפן הזה. להמשיך?'))return;
+    DKEYS.forEach(k=>{if(typeof o.data[k]==='string')store.set(k,o.data[k])});location.reload();
+  }catch(e){flash('הקובץ לא תקין')}};
+  r.readAsText(file);
+}
+document.querySelectorAll('.modal').forEach(m=>{m.setAttribute('role','dialog');m.setAttribute('aria-modal','true')});
+/* ---------- לקוחות שמורים ---------- */
+const CK=['cFirst','cLast','cId','cPhone','cAddr','cEmail'];
+const clients=()=>{try{return JSON.parse(store.get('clients')||'[]')}catch(e){return[]}};
+function saveClient(v){
+  if(!String(v.cFirst||'').trim()||!String(v.cLast||'').trim())return;
+  const o={};CK.forEach(k=>o[k]=String(v[k]||'').trim());
+  const a=clients().filter(c=>o.cId?c.cId!==o.cId:!(c.cFirst===o.cFirst&&c.cLast===o.cLast));
+  a.unshift(o);store.set('clients',JSON.stringify(a.slice(0,1000)));
+}
+function delClient(i){const a=clients(),c=a[i];if(!c||!confirm('למחוק את '+c.cFirst+' '+c.cLast+' מהרשימה השמורה?'))return;a.splice(i,1);store.set('clients',JSON.stringify(a));render()}
+function clientsBar(g){
+  if(!g.fields.some(f=>f.k==='cFirst'))return'';
+  const a=clients();
+  if(!a.length)return `<div class="f full"><div class="hint">💡 כל לקוח שתפיק לו מסמך נשמר כאן אוטומטית, ובפעם הבאה מילוי הפרטים הוא לחיצה אחת.</div></div>`;
+  const open=!!S.clOpen;
+  return `<div class="f full"><div class="clbar"><div class="top"><button type="button" class="clhead" aria-expanded="${open}" onclick="S.clOpen=!S.clOpen;render()">👥 לקוחות שמורים (${a.length}) <span>${open?'▲':'▼'}</span></button>${open&&a.length>5?'<input class="cs" type="search" placeholder="חיפוש שם או טלפון" oninput="filterClients(this.value)">':''}</div>${open?`<div class="clist">${a.map((c,i)=>`<div class="crow" data-n="${esc(c.cFirst+' '+c.cLast+' '+c.cPhone)}"><button type="button" onclick="useClient(${i})"><b>${esc(c.cFirst+' '+c.cLast)}</b><span>${esc(c.cPhone||'')}</span></button><i onclick="delClient(${i})" title="מחק לקוח" role="button" aria-label="מחק לקוח" tabindex="0">✕</i></div>`).join('')}</div>`:''}</div></div>`;
+}
+function useClient(i){const c=clients()[i];if(!c)return;CK.forEach(k=>S.v[k]=c[k]||'');S.clOpen=false;render();flash('פרטי הלקוח מולאו')}
+function filterClients(q){q=q.trim();document.querySelectorAll('.clbar .crow').forEach(c=>c.style.display=!q||c.dataset.n.includes(q)?'':'none')}
+function updInfo(){const c=steps()[S.step];if(!c||!c.g)return;c.g.fields.filter(f=>f.t==='info').forEach(f=>{const el=document.querySelector(`[data-info="${f.k}"]`);if(el)el.innerHTML=f.fn(S.v)})}
+const props=()=>{try{return JSON.parse(store.get('props')||'[]')}catch(e){return[]}};
+function saveProps(arr){const a=props();arr.map(s=>String(s).trim()).filter(Boolean).reverse().forEach(s=>{const i=a.indexOf(s);if(i>=0)a.splice(i,1);a.unshift(s)});store.set('props',JSON.stringify(a.slice(0,60)))}
+function delProp(i){const a=props();a.splice(i,1);store.set('props',JSON.stringify(a));render()}
+function useProp(i,k){const a=props()[i];if(!a)return;const f=steps()[S.step].g.fields.find(x=>x.k===k);if(f&&f.t==='textarea'){const cur=String(S.v[k]||'').split('\n').map(s=>s.trim()).filter(Boolean);if(!cur.includes(a))cur.push(a);S.v[k]=cur.join('\n')}else S.v[k]=a;render()}
+function saveField(k){const v=String(S.v[k]||'').trim();if(!v)return;saveProps(v.split('\n'));render();const b=document.querySelector(`[data-chips="${k}"] .saved`);if(b)b.style.display='inline'}
+function propsHTML(f){const a=props();return `<div class="chips" data-chips="${f.k}">${a.length?'<span class="cl2">נכסים שמורים (לחיצה להוספה):</span>':''}${a.slice(0,12).map((s,i)=>`<span class="chip"><button type="button" onclick="useProp(${i},'${f.k}')">${esc(s)}</button><i onclick="delProp(${i})" title="מחק מהרשימה" role="button" aria-label="מחק כתובת" tabindex="0">✕</i></span>`).join('')}<button type="button" class="savebtn" onclick="saveField('${f.k}')">💾 שמור כתובת לפעם הבאה</button><span class="saved" style="display:none">✓ נשמר</span></div>`}
+function fieldHTML(f){
+  if(f.t==='info')return `<div class="f full"><div class="infobox" data-info="${f.k}">${f.fn(S.v)}</div></div>`;
+  if(f.t==='logo')return `<div class="f full"><label>לוגו המשרד (יופיע בראש כל מסמך)</label><div class="logoBox"><span class="logoPrev">${S.v.bLogo?`<img src="${S.v.bLogo}" alt="">`:'אין לוגו'}</span><input type="file" accept="image/*" data-logo="1"><button type="button" class="linkbtn" onclick="rmLogo()">הסר לוגו</button></div></div>`;
+  const lbl=typeof f.l==='function'?f.l(S.v):f.l;
+  let inp,os;
+  if(f.t==='select'){os=typeof f.opts==='function'?f.opts(S.v):f.opts;if(!os.some(o=>String(o[0])===String(S.v[f.k]??''))){S.v[f.k]=os.some(o=>o[0]==='6')?'6':os[0][0]}}
+  const v=S.v[f.k]??'';
+  if(f.t==='select')inp=`<select data-k="${f.k}" data-re="${f.rerender?1:0}">${os.map(o=>`<option value="${esc(o[0])}" ${v==o[0]?'selected':''}>${esc(o[1])}</option>`).join('')}</select>`;
+  else if(f.t==='textarea')inp=`<textarea data-k="${f.k}" rows="4" placeholder="${esc(f.ph||'')}">${esc(v)}</textarea>`;
+  else inp=`<input data-k="${f.k}" data-id="${f.t==='id'?1:0}" type="${f.t==='id'?'text':(f.t||'text')}" ${f.t==='id'?'inputmode="numeric" maxlength="9"':''} ${f.step?`step="${f.step}"`:''} value="${esc(v)}" placeholder="${esc(f.ph||'')}">`;
+  return `<div class="f ${f.full?'full':''}"><label>${lbl}${f.req?' <em>*</em>':''}</label>${inp}${f.hint?`<span class="hint">${f.hint}</span>`:''}${f.props?propsHTML(f):''}${f.t==='id'?'<span class="hint w" data-idw="'+f.k+'"></span>':''}</div>`;
+}
+document.addEventListener('input',e=>{
+  const k=e.target.dataset&&e.target.dataset.k;if(!k)return;
+  S.v[k]=e.target.value;e.target.classList.remove('err');updInfo();
+  if(BKEYS.includes(k))saveBroker();
+  if(e.target.dataset.id==='1'){const w=document.querySelector(`[data-idw="${k}"]`);if(w)w.textContent=(e.target.value&&!validId(e.target.value))?'מספר ת.ז. נראה לא תקין – כדאי לבדוק':''}
+});
+document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.re==='1'){S.v[e.target.dataset.k]=e.target.value;render()}});
+
+function pick(k,pre){const b={};BKEYS.forEach(x=>b[x]=S.v[x]);S.v=Object.assign(b,pre||{});S.tpl=k;S.preset=!!pre;S.needProfile=!profileOk();S.step=0;S.sigs={};S.strokes={};S.sigTimes={};S.docId=null;S.counted=false;render();scrollTo(0,0)}
+function back(){if(S.step===0){S.tpl=null}else S.step--;render();scrollTo(0,0)}
+function next(){
+  const cur=steps()[S.step];let bad=0;
+  cur.g.fields.filter(f=>!f.show||f.show(S.v)).forEach(f=>{if((f.req&&!String(S.v[f.k]||'').trim())||(f.t==='id'&&String(S.v[f.k]||'').trim()&&!validId(S.v[f.k]))){bad++;const el=document.querySelector(`[data-k="${f.k}"]`);if(el)el.classList.add('err')}});
+  if(bad){const el=document.querySelector('.err');if(el)el.scrollIntoView({block:'center'});return}
+  S.step++;saveDoc();render();scrollTo(0,0);
+}
+
+/* ---------- המסמך ---------- */
+function docHTML(){
+  const t=TEMPLATES[S.tpl],v=S.v;
+  if(v.cFirst!==undefined)v.cName=fullName(v.cFirst,v.cLast);
+  if(v.c2First!==undefined)v.c2Name=fullName(v.c2First,v.c2Last);
+  const cl=(t.pre?`<div class="cl"><p>${t.pre(v)}</p></div>`:'')+t.clauses(v).map((c,i)=>c[0]?`<div class="cl"><h3>${i+1}. ${c[0]}</h3><p>${c[1]}</p></div>`:`<div class="cl"><p><b>${i+1}.</b> ${c[1]}</p></div>`).join('')+(t.post&&t.post(v)?`<div class="cl"><p>${t.post(v)}</p></div>`:'');
+  const lab=(s,x)=>typeof s[1]==='function'?s[1](x):s[1];
+  const sg=t.signers.filter(s=>!s[3]||(v[s[3]]||'').trim()).map(s=>`<div class="sig"><div class="sigbox"><img data-slot="${s[0]}" alt="" ${S.sigs[s[0]]?`src="${S.sigs[s[0]]}"`:'style="display:none"'}></div><small><b>${lab(s,v)}</b><br>${esc(v[s[2]]||'')}<br><span class="stm" data-time="${s[0]}">${S.sigs[s[0]]&&S.sigTimes&&S.sigTimes[s[0]]?'נחתם דיגיטלית ב-'+fmtDT(S.sigTimes[s[0]]):''}</span></small></div>`).join('');
+  return `<div id="doc">${v.bLogo?`<img class="dlogo" src="${v.bLogo}" alt="">`:''}<h1>${t.docTitle?t.docTitle(v):t.title}</h1><div class="meta">${dateH(v.start).replace(/<[^>]+>/g,'')}</div>${cl}<div class="sigrow">${sg}</div></div>`;
+}
+function previewHTML(){if(!Object.keys(S.sigs).length)S.sentAsk=false;const SB=sendBoxHTML();prepLink();
+  const t=TEMPLATES[S.tpl];
+  const pads=t.signers.filter(s=>!s[3]||(S.v[s[3]]||'').trim()).map(s=>`<div class="sigpad"><div class="top"><span>חתימת ${typeof s[1]==='function'?s[1](S.v):s[1]}</span><button onclick="clearPad('${s[0]}')">נקה</button></div><canvas data-role="${s[0]}" aria-label="שטח חתימה – חתום באצבע או בעכבר" role="img"></canvas></div>`).join('');
+  return `<div class="card"><h2>המסמך מוכן ✅</h2><p class="sub noprint">עבור על הנוסח, אחר כך חתמו באצבע או בעכבר בתיבות למטה.</p>
+  <div class="note noprint">זהו נוסח יסוד כללי. מומלץ שעורך דין יאשר אותו לפני שימוש מסחרי.</div>
+  <div class="docwrap">${docHTML()}</div>
+  ${SB}<h2 class="noprint" id="sigH" style="margin-top:20px">חתימות</h2><div class="sigs noprint">${pads}</div>
+  <div class="nav noprint"><button class="btn sec" onclick="back()">חזרה לעריכה</button>
+   <div class="row"><button class="btn" onclick="doPrint()">🖨️ הדפס / שמור PDF</button><button class="btn ok" onclick="doWord()">⬇️ הורד Word</button><button class="btn sec" onclick="newDoc()">מסמך חדש</button></div></div></div>`;
+}
+function drawStrokes(x,k,sc,lw){x.lineWidth=lw;x.lineCap='round';x.lineJoin='round';x.strokeStyle='#0a1a6b';(k.s||[]).forEach(st=>{x.beginPath();x.moveTo(st[0]*sc,st[1]*sc);if(st.length<=2)x.lineTo(st[0]*sc+.1,st[1]*sc+.1);for(let i=2;i<st.length;i+=2)x.lineTo(st[i]*sc,st[i+1]*sc);x.stroke()})}
+function sigFromStrokes(k){const H=160,c=document.createElement('canvas');c.width=Math.max(20,Math.round(k.w*H/1000));c.height=H;drawStrokes(c.getContext('2d'),k,H/1000,3);return c.toDataURL('image/png')}
+function rebuildSigs(){S.sigs=S.sigs||{};Object.keys(S.strokes||{}).forEach(r=>{S.sigs[r]=sigFromStrokes(S.strokes[r])})}
+function initPads(){
+  S.strokes=S.strokes||{};
+  document.querySelectorAll('canvas[data-role]').forEach(c=>{
+    const r=c.getBoundingClientRect(),d=window.devicePixelRatio||1;c.width=r.width*d;c.height=r.height*d;
+    const x=c.getContext('2d');x.scale(d,d);const sc=r.height/1000,role=c.dataset.role;let draw=false,cur=null;
+    if(S.strokes[role])drawStrokes(x,S.strokes[role],sc,2.2);
+    else if(S.sigs[role]){const im=new Image();im.onload=()=>x.drawImage(im,0,0,r.width,r.height);im.src=S.sigs[role]}
+    const pos=e=>{const b=c.getBoundingClientRect();return[Math.round((e.clientX-b.left)/b.height*1000),Math.round((e.clientY-b.top)/b.height*1000)]};
+    c.onpointerdown=e=>{draw=true;c.setPointerCapture(e.pointerId);const[p,q]=pos(e);cur=[p,q];x.lineWidth=2.2;x.lineCap='round';x.lineJoin='round';x.strokeStyle='#0a1a6b';x.beginPath();x.moveTo(p*sc,q*sc);x.lineTo(p*sc+.1,q*sc+.1);x.stroke()};
+    c.onpointermove=e=>{if(!draw)return;const[p,q]=pos(e);if(p===cur[cur.length-2]&&q===cur[cur.length-1])return;cur.push(p,q);x.lineTo(p*sc,q*sc);x.stroke()};
+    const end=()=>{if(!draw)return;draw=false;const b=c.getBoundingClientRect(),k=S.strokes[role]||{w:0,s:[]};k.w=Math.round(b.width/b.height*1000);k.s.push(cur);S.strokes[role]=k;S.sigs[role]=sigFromStrokes(k);S.sigTimes=S.sigTimes||{};S.sigTimes[role]=Date.now();setSlot(role);saveDoc();afterSign()};
+    c.onpointerup=end;c.onpointercancel=end;
+  });
+}function setSlot(role){const tm=document.querySelector(`[data-time="${role}"]`);if(tm)tm.textContent=S.sigs[role]&&S.sigTimes&&S.sigTimes[role]?'נחתם דיגיטלית ב-'+fmtDT(S.sigTimes[role]):'';const im=document.querySelector(`img[data-slot="${role}"]`);if(!im)return;if(S.sigs[role]){im.src=S.sigs[role];im.style.display=''}else{im.removeAttribute('src');im.style.display='none'}}
+function clearPad(role){delete S.sigs[role];if(S.strokes)delete S.strokes[role];S.sentAsk=false;if(S.sigTimes)delete S.sigTimes[role];const c=document.querySelector(`canvas[data-role="${role}"]`);c.getContext('2d').clearRect(0,0,c.width,c.height);setSlot(role)}
+
+/* ---------- ייצוא + מגבלת ניסיון ---------- */
+function gate(){
+  if(S.counted)return true;
+  if(docsUsed()>=LIMIT){showPay();return false}
+  store.set('docsUsed',docsUsed()+1);logDoc(S.tpl);saveClient(S.v);if(S.tpl==='buyer')saveBuyer(S.v);saveProps([S.v.pAddr,...String(S.v.shown||'').split('\n')]);S.counted=true;updTrial();saveDoc();return true;
+}
+function doPrint(){if(gate())window.print()}
+function wordFile(signed){
+  const html=`<html dir="rtl" lang="he"><head><meta charset="utf-8"><style>body{font-family:David,Arial;direction:rtl;line-height:1.7}h1{text-align:center}.cl{margin:8px 0}.sig{display:inline-block;width:30%;text-align:center}</style></head><body>${document.getElementById('doc').innerHTML}</body></html>`;
+  return new File(['\ufeff',html],TEMPLATES[S.tpl].title.replace(/[\/\\:*?"<>|]/g,'-').replace(/\s+/g,'_')+(signed?'_חתום':'')+'.doc',{type:'application/msword'});
+}
+function saveFile(f){const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function doWord(){if(!gate())return;saveFile(wordFile(allSigned()))}
+
+/* ---------- שליחה ללקוח: מייל, SMS, וואטסאפ ---------- */
+function flash(m){const e=document.createElement('div');e.className='toastx';e.textContent=m;document.body.appendChild(e);setTimeout(()=>e.remove(),4200)}
+function allSigned(){const t=TEMPLATES[S.tpl];return t.signers.filter(s=>!s[3]||(S.v[s[3]]||'').trim()).every(s=>S.sigs[s[0]])}
+function rcptDefaults(){const v=S.v;return{name:v.cName||fullName(v.cFirst,v.cLast)||v.p2Name||'',phone:v.cPhone||v.p2Phone||'',email:v.cEmail||v.p2Email||''}}
+function sendBoxHTML(){
+  const d=rcptDefaults();
+  return `<div class="sendbox noprint"><h3>📨 שליחה ללקוח</h3>
+  <div class="two"><label>טלפון הלקוח<input id="sPhone" type="tel" value="${esc(d.phone)}" placeholder="050-0000000"></label><label>מייל הלקוח<input id="sEmail" type="email" value="${esc(d.email)}" placeholder="name@example.com"></label></div>
+  <span class="lbl">🔗 שלח קישור לחתימה מרחוק – הלקוח חותם בטלפון שלו</span>
+  <div class="brow"><button class="btn sec" onclick="sendCh('mail',false)">📧 מייל</button><button class="btn sec" onclick="sendCh('sms',false)">💬 SMS</button><button class="btn sec" onclick="sendCh('wa',false)">🟢 וואטסאפ</button><button class="btn sec" onclick="copyLink(false)">📋 העתק קישור</button></div>
+  <div class="hint" id="linkInfo">מכין קישור…</div>
+  <span class="lbl">✍️ או החתם את הלקוח כאן ועכשיו</span>
+  <div class="brow"><button class="btn ok" onclick="signNow()">✍️ חתימה במקום</button>${allSigned()?'<button class="btn" onclick="resendSigned()">✅ שלח עותק חתום</button>':''}<button class="btn sec" onclick="sendFile(false)">📎 שתף כקובץ Word</button></div>
+  <div class="hint">אחרי שהלקוח חותם, העותק החתום חוזר אליך בקישור, ואתה שולח לו עותק בלחיצה.</div></div>`;
+}
+function signNow(){const e=document.getElementById('sigH');if(e)e.scrollIntoView({behavior:'smooth',block:'start'});flash('העבר את המכשיר ללקוח כדי שיחתום בתיבה')}
+function docTitleText(){const t=TEMPLATES[S.tpl];return String(t.docTitle?t.docTitle(S.v):t.title).replace(/<[^>]+>/g,'')}
+function sendMsg(signed){
+  const v=S.v,title=docTitleText(),d=rcptDefaults(),link=signed?S.viewLink:S.signLink;
+  const me=[v.bName,v.bPhone].filter(Boolean).join(' · ');
+  const head=`שלום${d.name?' '+d.name:''},\n`;
+  const body=link?`${head}${signed?'מצורף קישור לעותק החתום של':'מצורף קישור לקריאה וחתימה על'}: ${title}\n${link}\n\nבברכה,\n${me}`:`${head}${signed?'מצורף עותק חתום של':'מצורף לעיונך ולחתימתך'}: ${title}.\n\nבברכה,\n${me}`;
+  return{subject:(signed?'עותק חתום – ':'לעיון ולחתימה – ')+title,body};
+}
+function rcptNow(signed){const p=document.getElementById(signed?'mPhone':'sPhone'),e=document.getElementById(signed?'mEmail':'sEmail');return{phone:p?p.value.trim():'',email:e?e.value.trim():''}}
+function waNum(p){let d=String(p).replace(/\D/g,'');if(d.startsWith('972'))return d;if(d.startsWith('0'))d=d.slice(1);return '972'+d}
+function canShareFile(f){try{return !!(navigator.canShare&&navigator.canShare({files:[f]}))}catch(e){return false}}
+function sendFile(signed){
+  if(!gate())return;const f=wordFile(signed),m=sendMsg(signed);
+  if(canShareFile(f)){navigator.share({files:[f],title:m.subject,text:signed?m.body:m.body}).catch(()=>{})}
+  else{saveFile(f);flash('שיתוף קבצים לא נתמך במכשיר הזה. הקובץ ירד – צרף אותו להודעה')}
+}
+function linkOrWarn(signed){
+  const link=signed?S.viewLink:S.signLink;
+  if(link)return link;
+  if(!baseUrl())flash('כדי לשלוח קישור, האתר צריך להיות מפורסם באינטרנט. עד אז אפשר לשתף כקובץ');
+  else flash('הקישור עדיין נוצר, נסה שוב בעוד רגע');
+  return '';
+}
+function copyLink(signed){const l=linkOrWarn(signed);if(!l)return;if(!gate())return;copyText(l);flash('הקישור הועתק')}
+function sendCh(ch,signed){
+  const r=rcptNow(signed);
+  if(ch==='mail'&&!r.email){flash('הכנס כתובת מייל של הלקוח');return}
+  if(ch!=='mail'&&!r.phone){flash('הכנס מספר טלפון של הלקוח');return}
+  const link=linkOrWarn(signed);if(!link)return;
+  if(!gate())return;
+  const m=sendMsg(signed),body=encodeURIComponent(m.body),ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
+  if(ch==='mail')location.href=`mailto:${encodeURIComponent(r.email)}?subject=${encodeURIComponent(m.subject)}&body=${body}`;
+  else if(ch==='sms')location.href=`sms:${r.phone.replace(/[^\d+]/g,'')}${ios?'&':'?'}body=${body}`;
+  else window.open(`https://wa.me/${waNum(r.phone)}?text=${body}`,'_blank');
+}
+function afterSign(){
+  if(S.signMode)return;
+  if(!allSigned()||S.sentAsk)return;
+  clearTimeout(S.asT);
+  S.asT=setTimeout(async()=>{if(!allSigned()||S.sentAsk)return;S.sentAsk=true;await prepViewLink();showSentModal()},1300);
+}
+async function prepViewLink(){S.viewLink=baseUrl()?await linkOf('v',curSrc()):''}
+async function resendSigned(){await prepViewLink();showSentModal()}
+function showSentModal(){
+  closeSentModal();const d=rcptDefaults(),m=document.createElement('div');m.className='modal on';m.id='sentModal';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
+  m.innerHTML=`<div class="card sendbox" style="max-width:480px;text-align:right;background:#fff"><h2 style="margin-top:0">✅ המסמך נחתם</h2><p class="sub">שלח ללקוח קישור לעותק החתום, שאפשר להדפיס או לשמור ממנו PDF. ההודעה כבר מוכנה.</p>
+  <div class="two"><label>טלפון הלקוח<input id="mPhone" type="tel" value="${esc(rcptNowVal('sPhone',d.phone))}"></label><label>מייל הלקוח<input id="mEmail" type="email" value="${esc(rcptNowVal('sEmail',d.email))}"></label></div>
+  <div class="brow"><button class="btn sec" onclick="sendCh('mail',true)">📧 מייל</button><button class="btn sec" onclick="sendCh('sms',true)">💬 SMS</button><button class="btn sec" onclick="sendCh('wa',true)">🟢 וואטסאפ</button><button class="btn sec" onclick="copyLink(true)">📋 העתק קישור</button><button class="btn sec" onclick="sendFile(true)">📎 קובץ Word</button></div>
+  ${S.viewLink?'':'<div class="hint">⚠️ אין כתובת אתר מפורסמת, ולכן אפשר לשלוח רק כקובץ.</div>'}
+  <div class="hint">כל כפתור פותח את האפליקציה עם הודעה מוכנה, ואתה לוחץ שליחה.</div>
+  <div class="nav"><span></span><button class="btn sec" onclick="closeSentModal()">אולי אחר כך</button></div></div>`;
+  document.body.appendChild(m);
+}
+function rcptNowVal(id,def){const e=document.getElementById(id);return e&&e.value?e.value:def}
+function closeSentModal(){const e=document.getElementById('sentModal');if(e)e.remove()}
+
+/* ---------- קישורים: חתימה מרחוק, חזרה אל המתווך, וארכיון בקישור ---------- */
+const b64u={
+  enc(u8){let s='';for(let i=0;i<u8.length;i++)s+=String.fromCharCode(u8[i]);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')},
+  dec(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+};
+async function pack(o){
+  const u8=new TextEncoder().encode(JSON.stringify(o));
+  if(window.CompressionStream){const cs=new CompressionStream('deflate-raw'),w=cs.writable.getWriter();w.write(u8);w.close();return 'z'+b64u.enc(new Uint8Array(await new Response(cs.readable).arrayBuffer()))}
+  return 'p'+b64u.enc(u8);
+}
+async function unpack(s){
+  const kind=s[0],u8=b64u.dec(s.slice(1));
+  if(kind==='z'){const ds=new DecompressionStream('deflate-raw'),w=ds.writable.getWriter();w.write(u8).catch(()=>{});w.close().catch(()=>{});return JSON.parse(new TextDecoder().decode(await new Response(ds.readable).arrayBuffer()))}
+  return JSON.parse(new TextDecoder().decode(u8));
+}
+const packK=k=>({w:k.w,s:k.s.map(st=>{const o=[st[0],st[1]];for(let i=2;i<st.length;i+=2)o.push(st[i]-st[i-2],st[i+1]-st[i-1]);return o})});
+const unpackK=k=>({w:k.w,s:k.s.map(st=>{const o=[st[0],st[1]];for(let i=2;i<st.length;i+=2)o.push(o[i-2]+st[i],o[i-1]+st[i+1]);return o})});
+const baseUrl=()=>window.BASE_OVERRIDE||(/^https?:$/.test(location.protocol)?location.origin+location.pathname:String(S.v.bBase||'').trim().split('#')[0]);
+const newId=()=>'d'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const curSrc=()=>{if(!S.docId)S.docId=newId();return{tpl:S.tpl,preset:S.preset,v:S.v,id:S.docId,k:S.strokes||{},tm:S.sigTimes||{}}};
+function payloadOf(mode,src){
+  const v=Object.assign({},src.v);delete v.bLogo;delete v.bBase;if(mode==='r')BKEYS.forEach(x=>delete v[x]);
+  const o={id:src.id,t:src.tpl,p:src.preset?1:0,v};
+  if(mode!=='s'){o.k={};Object.keys(src.k||{}).forEach(r=>o.k[r]=packK(src.k[r]));o.tm=src.tm||{}}
+  return o;
+}
+async function linkOf(mode,src){const b=baseUrl();if(!b)return '';return b+'#'+mode+'='+await pack(payloadOf(mode,src))}
+function copyText(s){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).catch(()=>prompt('העתק את הקישור:',s));else prompt('העתק את הקישור:',s)}
+async function prepLink(){
+  S.signLink='';if(!S.tpl||S.signMode)return;
+  const el=()=>document.getElementById('linkInfo');
+  if(!baseUrl()){if(el())el().textContent='⚠️ כדי לשלוח קישור לחתימה, האתר צריך להיות מפורסם באינטרנט (או למלא "כתובת האתר" בפרופיל). עד אז אפשר לחתום במקום או לשתף קובץ.';return}
+  const id=(curSrc()).id,l=await linkOf('s',curSrc());
+  if(S.docId!==id)return;S.signLink=l;
+  if(el())el().textContent='🔗 קישור לחתימה מוכן ('+l.length.toLocaleString('he-IL')+' תווים)';
+  saveDoc();
+}
+async function copyDocLink(id){
+  const d=docsList().find(x=>x.id===id);if(!d)return;
+  if(!baseUrl()){flash('כדי ליצור קישור, האתר צריך להיות מפורסם באינטרנט');return}
+  copyText(await linkOf('r',{tpl:d.tpl,preset:d.preset,v:d.v,id:d.id,k:d.k||{},tm:d.times||{}}));
+  flash('הקישור הועתק. פתיחתו בכל מכשיר מכניסה את ההסכם לארכיון');
+}
+function showBadLink(){$('#landing').hidden=true;$('#app').hidden=false;document.body.classList.add('signing');$('#app').innerHTML='<div class="card"><h2>הקישור לא תקין</h2><p class="sub">הקישור נחתך או שאינו שלם. בקש מהמתווך לשלוח קישור חדש.</p></div>'}
+async function handleHash(){const lg=/^#(privacy|terms)$/.exec(location.hash||'');if(lg){openLegal(lg[1]);return}
+  const m=/^#([srv])=(.+)$/.exec(location.hash||'');if(!m)return;
+  let o;try{o=await unpack(m[2]);if(!TEMPLATES[o.t])throw 0}catch(e){showBadLink();return}
+  if(m[1]==='r'){importDoc(o);return}
+  S.signMode=m[1];S.tpl=o.t;S.preset=!!o.p;S.v=o.v;S.docId=o.id;S.strokes={};S.sigs={};
+  Object.keys(o.k||{}).forEach(r=>S.strokes[r]=unpackK(o.k[r]));rebuildSigs();S.sigTimes=o.tm||{};S.step=0;S.retLink='';
+  document.body.classList.add('signing');$('#landing').hidden=true;$('#app').hidden=false;render();scrollTo(0,0);
+}
+function importDoc(o){
+  const v=Object.assign({},o.v),k={};Object.keys(o.k||{}).forEach(r=>k[r]=unpackK(o.k[r]));
+  const tpl=TEMPLATES[o.t],roles=tpl.signers.filter(s=>!s[3]||(v[s[3]]||'').trim()).map(s=>s[0]),signed=roles.every(r=>k[r]);
+  const rec={id:o.id,tpl:o.t,preset:!!o.p,v,k,times:o.tm||{},step:99,status:signed?'נחתם':'מוכן לחתימה',name:fullName(v.cFirst,v.cLast)||v.p2Name||'',counted:true,upd:Date.now()};
+  BKEYS.forEach(x=>delete rec.v[x]);
+  const a=docsList().filter(d=>d.id!==o.id);a.unshift(rec);try{store.set('docs',JSON.stringify(a.slice(0,40)))}catch(e){}
+  history.replaceState(null,'',location.pathname+location.search);
+  S.signMode=null;document.body.classList.remove('signing');$('#landing').hidden=true;$('#app').hidden=false;
+  openDoc(o.id);flash(signed?'המסמך החתום נקלט בארכיון ✅':'המסמך נקלט בארכיון');
+}
+function signViewHTML(){
+  const t=TEMPLATES[S.tpl],ro=S.signMode==='v',v=S.v;
+  const pads=t.signers.filter(s=>!s[3]||(v[s[3]]||'').trim()).map(s=>`<div class="sigpad"><div class="top"><span>חתימת ${typeof s[1]==='function'?s[1](v):s[1]}</span><button onclick="clearPad('${s[0]}')">נקה</button></div><canvas data-role="${s[0]}" aria-label="שטח חתימה – חתום באצבע" role="img"></canvas></div>`).join('');
+  if(ro)return `<div class="card"><h2>✅ עותק חתום</h2><p class="sub noprint">${esc(v.bName||'')} שלח/ה לך את העותק החתום. אפשר להדפיס או לשמור כ-PDF.</p><div class="docwrap">${docHTML()}</div><div class="nav noprint"><span></span><button class="btn" onclick="window.print()">🖨️ הדפס / שמור PDF</button></div></div>`;
+  return `<div class="card"><h2>מסמך לחתימה</h2><p class="sub noprint">${esc(v.bName||'המתווך')} שלח/ה לך מסמך. קרא/י אותו ואז חתום/י באצבע.</p><div class="docwrap">${docHTML()}</div>
+  <h2 class="noprint" style="margin-top:20px">חתימה</h2><label class="chk noprint"><input type="checkbox" id="agree"> קראתי והבנתי את תוכן המסמך</label><div class="sigs noprint">${pads}</div>
+  <div class="nav noprint"><span></span><button class="btn ok" onclick="submitSigned()">✍️ חתום ושלח</button></div><div id="afterSigned" class="noprint"></div></div>`;
+}
+async function submitSigned(){
+  if(!document.getElementById('agree').checked){flash('סמן/י שקראת והבנת את המסמך');return}
+  if(!allSigned()){flash('יש לחתום בתיבת החתימה');return}
+  S.retLink=await linkOf('r',curSrc());
+  const v=S.v,box=document.getElementById('afterSigned');
+  if(!S.retLink){box.innerHTML='<div class="note">אין כתובת אתר מפורסמת, ולכן לא ניתן ליצור קישור חוזר.</div>';return}
+  box.innerHTML=`<div class="note" style="margin-top:14px">✅ החתימה נקלטה. כדי שהיא תגיע אל ${esc(v.bName||'המתווך')}, שלח/י אותה עכשיו:</div><div class="brow" style="margin-top:10px"><button class="btn" onclick="retShare()">📤 שלח</button>${v.bPhone?'<button class="btn sec" onclick="retCh(\'wa\')">🟢 וואטסאפ</button><button class="btn sec" onclick="retCh(\'sms\')">💬 SMS</button>':''}${v.bEmail?'<button class="btn sec" onclick="retCh(\'mail\')">📧 מייל</button>':''}<button class="btn sec" onclick="window.print()">🖨️ עותק</button></div>`;
+  box.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function retMsg(){return `שלום, חתמתי על ${docTitleText()}. לקבלת המסמך החתום:\n${S.retLink}`}
+function retShare(){const m=retMsg();if(navigator.share)navigator.share({title:'מסמך חתום',text:m}).catch(()=>{});else{copyText(m);flash('ההודעה הועתקה. הדבק אותה בוואטסאפ או במייל')}}
+function retCh(ch){
+  const v=S.v,b=encodeURIComponent(retMsg()),ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
+  if(ch==='wa')window.open(`https://wa.me/${waNum(v.bPhone)}?text=${b}`,'_blank');
+  else if(ch==='sms')location.href=`sms:${String(v.bPhone).replace(/[^\d+]/g,'')}${ios?'&':'?'}body=${b}`;
+  else location.href=`mailto:${encodeURIComponent(v.bEmail)}?subject=${encodeURIComponent('מסמך חתום')}&body=${b}`;
+}function newDoc(){const b={};BKEYS.forEach(k=>b[k]=S.v[k]);S.v=b;S.tpl=null;S.sigs={};S.strokes={};S.sigTimes={};S.docId=null;S.sentAsk=false;S.signLink='';S.counted=false;S.step=0;render()}
+/* ---------- ניווט בין דף הנחיתה לאפליקציה ---------- */
+function openApp(k){if(!hasConsent()){askConsent(()=>openApp(k));return}$('#landing').hidden=true;$('#app').hidden=false;if(k&&TEMPLATES[k])pick(k);else render();scrollTo(0,0)}
+function goHome(sec){$('#app').hidden=true;$('#landing').hidden=false;if(sec){const e=document.getElementById(sec);if(e)e.scrollIntoView()}else scrollTo(0,0)}
+$('#lpTpls').innerHTML=Object.entries(TEMPLATES).map(([k,t])=>`<button class="tpl" onclick="openApp('${k}')"><span class="ic">${t.icon}</span><b>${t.title}</b><small>${t.desc}</small></button>`).join('');
+updTrial();render();handleHash();addEventListener('hashchange',handleHash);
+</script>
+</body>
+</html>
