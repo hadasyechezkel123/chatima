@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><title>הפקת קודי הפעלה – פרטי</title>
+<style>body{font-family:"Segoe UI",Arial;max-width:520px;margin:30px auto;padding:0 16px;color:#0b2a66}label{display:block;margin:12px 0 4px;font-weight:600}input,select,textarea{font:inherit;width:100%;box-sizing:border-box;padding:9px;border:1.5px solid #cfdcf7;border-radius:8px}button{font:inherit;font-weight:700;margin-top:14px;padding:10px 18px;border:0;border-radius:8px;background:#1457e6;color:#fff;cursor:pointer}.w{background:#fff6dc;padding:10px;border-radius:8px}</style></head><body>
+<h1>🔑 הפקת קוד הפעלה</h1>
+<p class="w">הקובץ הזה פרטי. לא להעלות לאתר ולא לשלוח לאף אחד: מי שיש לו אותו יכול להפיק קודים בחינם.</p>
+<label>מספר רישיון התיווך של הלקוח</label><input id="lic" inputmode="numeric">
+<label>מסלול</label><select id="plan"><option value="B">בסיסי – 20 ₪ (עד 25 הסכמים בחודש)</option><option value="U">ללא הגבלה – 35 ₪</option></select>
+<label>לכמה חודשים שילם</label><input id="months" type="number" min="1" max="24" value="1">
+<button onclick="make()">הפקת קוד</button>
+<label>ההודעה ללקוח</label><textarea id="out" rows="7" readonly></textarea>
+<button onclick="navigator.clipboard.writeText(out.value)">העתקה</button>
+<script>
+const JWK={kty:'EC',crv:'P-256',x:'1uGP6tLX6y4xlU0gI_we-qO1A-sDWq8A3se-IAqUKP0',y:'Omva-hYDmMlCK8YHl7YvAkY4-0jILZPB3nZmiapqWn8',d:'e3iWdx4llYgSknY8u-WAxLEM_A4ZG1751PVYcVchbZs'};
+const b64=u=>btoa(String.fromCharCode(...u)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+async function make(){
+  const l=lic.value.replace(/\D/g,'');if(!l){alert('חסר מספר רישיון');return}
+  const n=Math.max(1,Math.min(24,Number(months.value)||1)),t=new Date(),day=t.getDate();
+  const e=new Date(t.getFullYear(),t.getMonth()+n,day);if(e.getDate()!==day)e.setDate(0);
+  const iso=e.getFullYear()+'-'+String(e.getMonth()+1).padStart(2,'0')+'-'+String(e.getDate()).padStart(2,'0');
+  const body=b64(new TextEncoder().encode(JSON.stringify({l,p:plan.value,e:iso})));
+  const key=await crypto.subtle.importKey('jwk',JWK,{name:'ECDSA',namedCurve:'P-256'},false,['sign']);
+  const sig=b64(new Uint8Array(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},key,new TextEncoder().encode(body))));
+  const code=body+'.'+sig;
+  out.value='תודה על הרכישה!\nקוד ההפעלה שלך (בתוקף עד '+iso.split('-').reverse().join('/')+'):\n\n'+code+'\n\nבאתר: למלא את מספר הרישיון ב"פרופיל המשרד", ואז ללחוץ על כפתור המנוי למעלה ולהדביק את הקוד.';
+}
+</script></body></html>
