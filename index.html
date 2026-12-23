@@ -132,7 +132,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:20px}
     <a href="#docs" onclick="goHome('docs');return false">מסמכים</a>
     <a href="#pricing" onclick="goHome('pricing');return false">מחירים</a><a href="tel:0538243590">📞 תמיכה</a>
   </nav>
-  <div class="row"><button class="trial" onclick="openLogin()">🔑 התחברות</button><button class="trial" onclick="openProfile()">👤 פרופיל המשרד</button><button class="trial" id="remBtn" style="display:none;background:#fff;color:#b42318" onclick="openApp()"></button><button class="trial" id="trial" onclick="showPay()"></button><button class="cta sm" onclick="openApp()">התחל עכשיו</button></div>
+  <div class="row"><button class="trial" id="loginBtn" onclick="openLogin()">🔑 התחברות</button><button class="trial" onclick="openProfile()">👤 פרופיל המשרד</button><button class="trial" id="remBtn" style="display:none;background:#fff;color:#b42318" onclick="openApp()"></button><button class="trial" id="trial" onclick="showPay()"></button><button class="cta sm" onclick="openApp()">התחל עכשיו</button></div>
 </header>
 
 <div id="landing" class="noprint">
@@ -174,7 +174,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:20px}
    <div class="feat"><span>📱</span><h3>נוח בטלפון</h3><p>עובד מצוין בנייד: הלקוח חותם מול העיניים שלך.</p></div>
    <div class="feat"><span>✍️</span><h3>חתימה על המסך</h3><p>חתימה ידנית של הלקוח שמוטמעת בתוך המסמך, עם חותמת תאריך ושעה.</p></div>
    <div class="feat"><span>🧠</span><h3>שאלון חכם</h3><p>בדיקת שדות חובה ובדיקת תקינות ת.ז. לפני שמפיקים.</p></div>
-   <div class="feat"><span>🔐</span><h3>פרטיות</h3><p>הנתונים נשארים בדפדפן שלך ואינם נשלחים לשרת.</p></div>
+   <div class="feat"><span>🔐</span><h3>פרטיות</h3><p>הנתונים נשמרים בחשבון אישי מוגן בסיסמה, וזמינים לך מכל מכשיר.</p></div>
    <div class="feat"><span>🎨</span><h3>מראה מקצועי</h3><p>מסמך נקי ומסודר, בנוסח אחיד שמעביר אמינות ללקוח.</p></div>
   </div></div></section>
 
@@ -185,7 +185,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:20px}
    <div class="pl2 best"><span class="tag">הכי משתלם</span><h3>מתווך – ללא הגבלה</h3><div class="pr">₪35<small> / חודש + מע״מ</small></div><ul><li>מתווך אחד</li><li>הסכמים ללא הגבלה</li><li>כל סוגי ההסכמים</li><li>לוגו המשרד על המסמכים</li><li>PDF ו-Word</li></ul><button class="cta" onclick="openApp()">התחל ניסיון</button></div>
    <div class="pl2"><span class="tag">בקרוב</span><h3>משרד תיווך</h3><div class="pr">₪249<small> / חודש + מע״מ</small></div><ul><li>עד 10 מתווכים</li><li>חתימות והסכמים ללא הגבלה</li><li>כל סוגי ההסכמים</li><li>לוגו המשרד על המסמכים</li><li>PDF ו-Word</li></ul><a class="cta ghost" style="text-decoration:none" href="https://wa.me/972538243590?text=%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%9E%D7%A1%D7%9C%D7%95%D7%9C%20%D7%9E%D7%A9%D7%A8%D7%93" target="_blank" rel="noopener">עדכנו אותי</a></div>
   </div>
-  <p class="fine">בתקופת הניסיון אפשר להפיק 3 מסמכים בחינם, בלי כרטיס אשראי. כל המחירים כוללים את כל סוגי ההסכמים. התשלום בביט או בהעברה בנקאית, והמנוי מופעל בקוד שנשלח אליכם.</p>
+  <p class="fine">בתקופת הניסיון אפשר להפיק 3 מסמכים בחינם, בלי כרטיס אשראי. כל המחירים כוללים את כל סוגי ההסכמים. התשלום בביט או בהעברה בנקאית, והמנוי מופעל בחשבון שלכם.</p>
  </div></section>
 
  <section class="final"><div class="wrap"><h2>מוכן לסגור את העסקה הבאה?</h2><p>3 מסמכים ראשונים חינם, בלי להזין כרטיס אשראי.</p><button class="cta inv" onclick="openApp()">התחל ניסיון חינם ←</button><p class="supline">שאלות? תמיכה בטלפון ובוואטסאפ: <a href="tel:0538243590">053-824-3590</a></p></div></section>
@@ -195,7 +195,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:20px}
 <a class="supfab noprint" href="https://wa.me/972538243590?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A2%D7%96%D7%A8%D7%94%20%D7%91%D7%90%D7%AA%D7%A8%20%D7%97%D7%AA%D7%99%D7%9E%D7%94%20%D7%9C%D7%9E%D7%AA%D7%95%D7%95%D7%9B%D7%99%D7%9D" target="_blank" rel="noopener" aria-label="תמיכה בוואטסאפ">💬 תמיכה</a>
 <footer class="noprint"><div class="supfoot">📞 תמיכה: <a href="tel:0538243590">053-824-3590</a> · <a href="https://wa.me/972538243590" target="_blank" rel="noopener">וואטסאפ</a></div><div class="legalrow"><a href="#privacy" onclick="openLegal('privacy');return false">מדיניות פרטיות</a> · <a href="#terms" onclick="openLegal('terms');return false">תנאי שימוש</a></div>התבניות הן נוסחי יסוד כלליים ואינן מהוות ייעוץ משפטי. מומלץ לאשר אותן מול עורך דין לפני שימוש.</footer>
 
-<div class="modal" id="prof"><div class="card" style="max-width:560px;text-align:right;max-height:90vh;overflow:auto"><h2>פרופיל המשרד</h2><p class="sub">ממלאים פעם אחת. נשמר במחשב ומופיע אוטומטית בכל מסמך, כולל הלוגו.</p><div class="grid" id="profBody"></div><div class="acct"><span>מנוי וחשבון:</span> <a href="#" onclick="openCancel();return false">ניהול וביטול מנוי</a></div><div class="nav"><span></span><button class="btn" onclick="closeProfile()">שמירה וסגירה</button></div></div></div>
+<div class="modal" id="prof"><div class="card" style="max-width:560px;text-align:right;max-height:90vh;overflow:auto"><h2>פרופיל המשרד</h2><p class="sub">ממלאים פעם אחת. נשמר בחשבון ומופיע אוטומטית בכל מסמך, כולל הלוגו.</p><div class="grid" id="profBody"></div><div class="acct"><span>מנוי וחשבון:</span> <a href="#" onclick="openCancel();return false">ניהול וביטול מנוי</a></div><div class="nav"><span></span><button class="btn" onclick="closeProfile()">שמירה וסגירה</button></div></div></div>
 <div class="modal" id="pay" style="z-index:30"><div class="card" style="max-width:520px;max-height:90vh;overflow:auto">
   <h2>מנוי למתווכים</h2>
   <p class="sub" id="payState"></p>
@@ -203,12 +203,10 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:20px}
     <div class="plan"><b>בסיסי</b><br>₪20 + מע״מ לחודש<br><small>עד 25 הסכמים</small><br><a class="btn sm" style="margin-top:8px" target="_blank" rel="noopener" data-buy="בסיסי (20 ₪ + מע״מ לחודש)">לרכישה</a></div>
     <div class="plan best"><b>ללא הגבלה</b><br>₪35 + מע״מ לחודש<br><small>הסכמים ללא הגבלה</small><br><a class="btn sm" style="margin-top:8px" target="_blank" rel="noopener" data-buy="ללא הגבלה (35 ₪ + מע״מ לחודש)">לרכישה</a></div>
   </div>
-  <p class="hint">לוחצים "לרכישה", שולחים את ההודעה בוואטסאפ, משלמים בביט או בהעברה בנקאית ומקבלים קוד הפעלה.</p>
-  <label for="actCode">יש לך קוד הפעלה?</label>
-  <textarea id="actCode" rows="3" dir="ltr" placeholder="הדביקו כאן את הקוד"></textarea>
+  <p class="hint">לוחצים "לרכישה", שולחים את ההודעה בוואטסאפ, משלמים בביט או בהעברה בנקאית, והמנוי מופעל בחשבון שלכם.</p>
   <div class="nav" style="margin-top:12px">
     <button class="btn sec" onclick="$('#pay').classList.remove('on')">סגור</button>
-    <button class="btn" onclick="activate($('#actCode').value)">הפעלת מנוי</button>
+    <button class="btn" onclick="checkPaid()">שילמתי, בדיקה</button>
   </div>
 </div></div>
 
@@ -223,7 +221,7 @@ const today=()=>ymd(new Date());
 const LIMIT=3;
 /* אחסון בטוח – אם הדפדפן חוסם localStorage, נשמור בזיכרון */
 const mem={};
-const store={get(k){try{return localStorage.getItem(k)}catch(e){return mem[k]??null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){mem[k]=String(v)}}};
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return mem[k]??null}},set(k,v){track(k,v);try{localStorage.setItem(k,v)}catch(e){mem[k]=String(v)}}};
 
 /* ---------- שדות משותפים ---------- */
 const personFields=(p,who)=>[
@@ -420,7 +418,7 @@ const BROKER_GROUP={name:'פרופיל המשרד – ממלאים פעם אחת
 const S={tpl:null,step:0,v:{},sigs:{}};
 try{Object.assign(S.v,JSON.parse(store.get('broker')||'{}'))}catch(e){}
 const steps=()=>S.tpl?[...(S.needProfile?[{type:'broker',g:BROKER_GROUP}]:[]),...TEMPLATES[S.tpl].groups.map(g=>({type:'group',g})),{type:'preview'}]:[];
-const docsUsed=()=>Number(store.get('docsUsed')||0);
+
 const monthKey=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
 const docLog=()=>{try{return JSON.parse(store.get('docLog')||'[]')}catch(e){return[]}};
 function logDoc(tpl){const a=docLog();a.push({m:monthKey(),t:tpl});store.set('docLog',JSON.stringify(a.slice(-2000)))}
@@ -439,82 +437,228 @@ function remindersHTML(){const all=buyers().filter(b=>b.status==='open');if(!all
  return `<div class="remcard"><h3>${due.length?`🔔 תזכורות לקונים (${due.length})`:'🔔 אין תזכורות להיום'}</h3>${due.map(row).join('')}${later.length?`<details><summary>קונים במעקב (${later.length})</summary>${later.map(row).join('')}</details>`:''}</div>`}
 
 const BKEYS=['bName','bLic','bPhone','bEmail','bAddr','bCity','bLogo','bBase'];
-function saveBroker(){const b={};BKEYS.forEach(x=>b[x]=S.v[x]||'');store.set('broker',JSON.stringify(b));loadSub()}
+function saveBroker(){const b={};BKEYS.forEach(x=>b[x]=S.v[x]||'');store.set('broker',JSON.stringify(b))}
 const profileOk=()=>['bName','bLic','bPhone'].every(k=>String(S.v[k]||'').trim());
 function loadLogo(file){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=Math.min(1,400/im.width,160/im.height);const c=document.createElement('canvas');c.width=Math.round(im.width*m);c.height=Math.round(im.height*m);c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.v.bLogo=c.toDataURL('image/png');saveBroker();refreshLogo()};im.src=r.result};r.readAsDataURL(file)}
 function rmLogo(){S.v.bLogo='';saveBroker();refreshLogo()}
 function refreshLogo(){document.querySelectorAll('.logoPrev').forEach(e=>e.innerHTML=S.v.bLogo?`<img src="${S.v.bLogo}" alt="">`:'אין לוגו')}
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.logo&&t.files&&t.files[0])loadLogo(t.files[0])});
-function openProfile(){$('#profBody').innerHTML=BROKER_GROUP.fields.map(fieldHTML).join('');$('#prof').classList.add('on')}
+function openProfile(){if(!SESS){openLogin('in',openProfile);return}$('#profBody').innerHTML=BROKER_GROUP.fields.map(fieldHTML).join('');$('#prof').classList.add('on')}
 function closeProfile(){$('#prof').classList.remove('on');if(!$('#app').hidden&&!S.tpl)render()}
-function updTrial(){const left=Math.max(0,LIMIT-docsUsed()),s=SUB;$('#trial').textContent=s?`✓ מנוי פעיל עד ${fmtD(s.e)}`:left>0?`תקופת ניסיון: נותרו ${left} מסמכים`:'שדרג למנוי';updRem();}
-/* ---------- מנוי: קוד הפעלה חתום, קשור למספר רישיון התיווך ---------- */
-const PUB={kty:'EC',crv:'P-256',x:'1uGP6tLX6y4xlU0gI_we-qO1A-sDWq8A3se-IAqUKP0',y:'Omva-hYDmMlCK8YHl7YvAkY4-0jILZPB3nZmiapqWn8'};
-const BASIC_LIMIT=25;
-let SUB=null;
-const digits=x=>String(x||'').replace(/\D/g,'');
-async function readCode(code){
+/* ---------- חשבון, מנוי ושמירה בענן (Supabase) ----------
+   הדפדפן הוא עותק עבודה. כל שינוי מסומן ב-dirty ונשלח לשרת; בכניסה מושכים מהשרת. */
+const API='https://rhmvymigyowfqjendtjc.supabase.co',API_KEY='sb_publishable_vESBWR5J_YFC1rj3ON7fmQ_GGaUdOKp';
+const BASIC_LIMIT=25,MAXDOCS=400,BLOB=['broker','docLog','props','buyers','clients'];
+let ST=null,syncing=false,flushT=0,flushing=null,refreshing=null,loginCb=null,recTok=null;
+const jget=(k,d)=>{try{return JSON.parse(store.get(k)||'null')??d}catch(e){return d}};
+let SESS=jget('sess',null);
+function put(k,v){syncing=true;try{store.set(k,v)}finally{syncing=false}}
+function drop(k){delete mem[k];try{localStorage.removeItem(k)}catch(e){}}
+const dirty=()=>Object.assign({docs:{},use:{}},jget('dirty',{}));
+function editDirty(f){const d=dirty();f(d);put('dirty',JSON.stringify(d))}
+function mark(f){if(!SESS)return;editDirty(f);clearTimeout(flushT);flushT=setTimeout(()=>flush().catch(()=>{}),1500)}
+function track(k,v){
+  if(syncing||!SESS)return;
+  if(k==='docs'){const old={};docsList().forEach(d=>old[d.id]=d.upd);const ch=JSON.parse(v).filter(d=>old[d.id]!==d.upd);if(ch.length)mark(d=>ch.forEach(x=>d.docs[x.id]=1))}
+  else if(BLOB.includes(k)&&store.get(k)!==v)mark(d=>{d.blob=1});
+}
+async function http(path,o={}){
+  const h={apikey:API_KEY,'Content-Type':'application/json'};if(o.prefer)h.Prefer=o.prefer;
+  if(o.auth!==false)h.Authorization='Bearer '+(o.token||await token());
+  const r=await fetch(API+path,{method:o.method||'POST',headers:h,body:o.body===undefined?undefined:JSON.stringify(o.body)});
+  const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}
+  if(!r.ok)throw Object.assign(new Error('http '+r.status),{status:r.status,code:(j&&(j.error_code||j.code))||''});
+  return j;
+}
+function setSess(j){
+  SESS=j?{at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000,id:j.user.id,email:j.user.email}:null;
+  if(SESS)put('sess',JSON.stringify(SESS));else{ST=null;drop('sess')}
+}
+async function token(){
+  SESS=jget('sess',null);
+  if(!SESS)throw Object.assign(new Error('signed out'),{status:401});
+  if(SESS.exp-Date.now()>60000)return SESS.at;
+  refreshing=refreshing||http('/auth/v1/token?grant_type=refresh_token',{auth:false,body:{refresh_token:SESS.rt}}).then(setSess)
+    .catch(e=>{if(e.status>=400&&e.status<500&&e.status!==429){setSess(null);updTrial();flash('החיבור פג. יש להתחבר שוב')}throw e}).finally(()=>{refreshing=null});
+  await refreshing;return SESS.at;
+}
+function flush(){
+  if(!SESS)return Promise.resolve();
+  flushing=flushing||flushNow().finally(()=>{flushing=null});return flushing;
+}
+async function flushNow(){
+  const d=dirty(),uid=SESS.id;
+  for(const id of Object.keys(d.use)){
+    const r=await http('/rest/v1/rpc/consume_doc',{body:{p_doc:id}});
+    editDirty(x=>{delete x.use[id]});if(r!=='ok')loadStatus();
+  }
+  const up=docsList().filter(x=>d.docs[x.id]===1);
+  for(let i=0;i<up.length;i+=20){
+    const part=up.slice(i,i+20);
+    await http('/rest/v1/documents?on_conflict=user_id,id',{prefer:'resolution=merge-duplicates,return=minimal',body:part.map(x=>({user_id:uid,id:x.id,data:x,updated_at:new Date(x.upd).toISOString()}))});
+    const now={};docsList().forEach(x=>now[x.id]=x.upd);
+    editDirty(x=>part.forEach(p=>{if(x.docs[p.id]===1&&now[p.id]===p.upd)delete x.docs[p.id]}));
+  }
+  for(const id of Object.keys(d.docs).filter(i=>d.docs[i]===0)){
+    await http('/rest/v1/documents?id=eq.'+encodeURIComponent(id),{method:'DELETE'});
+    editDirty(x=>{if(x.docs[id]===0)delete x.docs[id]});
+  }
+  if(d.blob){
+    const data={};BLOB.forEach(k=>{const v=jget(k,null);if(v!==null)data[k]=v});
+    const sent=JSON.stringify(data);
+    await http('/rest/v1/profiles?on_conflict=user_id',{prefer:'resolution=merge-duplicates,return=minimal',body:{user_id:uid,data,updated_at:new Date().toISOString()}});
+    const cur={};BLOB.forEach(k=>{const v=jget(k,null);if(v!==null)cur[k]=v});
+    if(JSON.stringify(cur)===sent)editDirty(x=>{delete x.blob});
+  }
+}
+async function pull(){
+  await flush();
+  const [p,docs]=await Promise.all([http('/rest/v1/profiles?select=data',{method:'GET'}),http('/rest/v1/documents?select=data&order=updated_at.desc&limit='+MAXDOCS,{method:'GET'})]);
+  const d=dirty();
+  if(!d.blob&&p[0])BLOB.forEach(k=>{const v=p[0].data[k];if(v===undefined)drop(k);else put(k,JSON.stringify(v))});
+  const mine=docsList().filter(x=>d.docs[x.id]===1),rest=docs.map(x=>x.data).filter(x=>!(x.id in d.docs));
+  put('docs',JSON.stringify(mine.concat(rest).sort((a,b)=>b.upd-a.upd).slice(0,MAXDOCS)));
+  if(!S.signMode){const b=jget('broker',{});BKEYS.forEach(k=>S.v[k]=b[k]||'')}
+}
+async function loadStatus(){if(!SESS)return;ST=await http('/rest/v1/rpc/my_status',{body:{}});if(ST.plan&&ST.expires<today())ST.plan=null;updTrial()}
+/* קושר את הנתונים שבדפדפן לחשבון. נתונים של חשבון אחר לא מתערבבים. */
+async function enterAccount(){
+  const own=store.get('uid');
+  if(own&&own!==SESS.id){setSess(null);updTrial();throw Object.assign(new Error('other'),{code:'other_account'})}
+  if(!own){
+    const p=await http('/rest/v1/profiles?select=user_id',{method:'GET'});
+    editDirty(d=>{docsList().forEach(x=>d.docs[x.id]=1);if(!p.length&&BLOB.some(k=>store.get(k)))d.blob=1});put('uid',SESS.id);
+  }
+  await loadStatus();await pull();updTrial();
+  if(!S.tpl&&!S.signMode&&!$('#app').hidden)render();
+}
+async function boot(){updTrial();if(SESS)try{await enterAccount()}catch(e){if(e.code==='other_account')flash(authErr(e))}}
+addEventListener('online',()=>{if(SESS)flush().then(loadStatus).catch(()=>{})});
+document.addEventListener('visibilitychange',()=>{if(!SESS)return;if(document.hidden)flush().catch(()=>{});else loadStatus().catch(()=>{})});
+addEventListener('storage',e=>{if(e.key!=='sess')return;const n=jget('sess',null);if((n&&n.id)!==(SESS&&SESS.id))location.reload();else SESS=n});
+
+const limitHit=()=>ST.plan?(ST.plan==='B'&&ST.month>=BASIC_LIMIT):ST.total>=LIMIT;
+function updTrial(){
+  const b=$('#trial');b.style.display=ST?'':'none';$('#loginBtn').textContent=SESS?'👤 החשבון שלי':'🔑 התחברות';
+  if(ST){const left=Math.max(0,LIMIT-ST.total);b.textContent=ST.plan?`✓ מנוי פעיל עד ${fmtD(ST.expires)}`:left>0?`תקופת ניסיון: נותרו ${left} מסמכים`:'שדרג למנוי'}
+  updRem();
+}
+function showPay(){
+  if(!SESS){openLogin('up',showPay);return}
+  $('#payState').textContent=!ST?'':ST.plan==='B'&&ST.month>=BASIC_LIMIT?'הגעתם ל-25 הסכמים החודש. אפשר לשדרג למסלול ללא הגבלה.':ST.plan?'המנוי פעיל עד '+fmtD(ST.expires)+'. כאן אפשר לחדש או לשדרג.':ST.total>=LIMIT?'תקופת הניסיון (3 מסמכים) הסתיימה. להמשך יש לרכוש מנוי.':'בתקופת הניסיון אפשר להפיק 3 מסמכים בחינם.';
+  $('#pay').classList.add('on');
+}
+async function checkPaid(){try{await loadStatus();if(ST.plan&&!limitHit()){$('#pay').classList.remove('on');flash('המנוי פעיל ✅')}else flash('המנוי עדיין לא הופעל. לאחר התשלום נפעיל אותו ונעדכן')}catch(e){flash(authErr(e))}}
+document.querySelectorAll('[data-buy]').forEach(a=>a.addEventListener('click',()=>{a.href='https://wa.me/972538243590?text='+encodeURIComponent(`שלום, אני רוצה לרכוש מנוי ${a.dataset.buy} לאתר חתימה למתווכים. החשבון שלי: ${SESS?SESS.email:''}`)}));
+
+/* ---------- מסך התחברות וחשבון ---------- */
+const AUTH_ERR={invalid_credentials:'האימייל או הסיסמה לא נכונים',email_not_confirmed:'צריך לאשר את כתובת האימייל בקישור שנשלח אליך',user_already_exists:'כבר יש חשבון עם האימייל הזה. אפשר להתחבר',email_exists:'כבר יש חשבון עם האימייל הזה. אפשר להתחבר',weak_password:'הסיסמה חלשה מדי. בחרו סיסמה ארוכה יותר',same_password:'בחרו סיסמה שונה מהקודמת',email_address_invalid:'כתובת האימייל לא תקינה',validation_failed:'כתובת האימייל לא תקינה',over_email_send_rate_limit:'נשלחו יותר מדי מיילים. נסו שוב בעוד שעה',email_address_not_authorized:'לא ניתן לשלוח כרגע מייל לכתובת הזו. פנו לתמיכה',other_account:'בדפדפן הזה שמורים נתונים של חשבון אחר. התחברו אליו ולחצו "התנתקות", ואז נסו שוב'};
+const authErr=e=>AUTH_ERR[e.code]||(e.status===429?'יותר מדי ניסיונות. נסו שוב בעוד כמה דקות':e.status?'משהו השתבש. נסו שוב או פנו לתמיכה':'אין חיבור לשרת. בדקו את האינטרנט ונסו שוב');
+function openLogin(mode,cb){
+  if(cb!==undefined||!mode)loginCb=cb||null;
+  if(!mode&&SESS){openAccount();return}
+  mode=mode||'in';closeLogin();
+  const T={in:['התחברות','כניסה'],up:['פתיחת חשבון חינם','פתיחת חשבון'],forgot:['איפוס סיסמה','שליחת קישור לאיפוס'],pass:['בחירת סיסמה חדשה','שמירת הסיסמה']}[mode];
+  const m=document.createElement('div');m.className='modal on';m.id='loginModal';m.style.zIndex=30;m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
+  m.innerHTML=`<form class="card" style="max-width:420px;text-align:right" onsubmit="submitLogin(event,'${mode}')"><h2 style="margin-top:0">${T[0]}</h2>
+  ${mode==='up'?'<p class="sub">3 מסמכים ראשונים חינם, בלי כרטיס אשראי.</p>':''}${mode==='pass'?`<p class="sub">לחשבון ${esc(recTok.email)}</p>`:''}
+  ${mode!=='pass'?'<div class="f" style="margin-bottom:12px"><label for="lEmail">אימייל</label><input id="lEmail" type="email" dir="ltr" autocomplete="username" required></div>':''}
+  ${mode!=='forgot'?`<div class="f"><label for="lPass">סיסמה</label><input id="lPass" type="password" dir="ltr" autocomplete="${mode==='in'?'current-password':'new-password'}" ${mode==='in'?'':'minlength="8"'} required>${mode==='in'?'':'<span class="hint">לפחות 8 תווים</span>'}</div>`:''}
+  <p class="hint w" id="lErr" role="alert" style="font-size:14px"></p>
+  <div class="nav" style="margin-top:12px"><button type="button" class="btn sec" onclick="closeLogin()">סגור</button><button class="btn" id="lGo">${T[1]}</button></div>
+  <p class="hint" style="margin:14px 0 0;font-size:14px">${mode==='in'?`אין לך חשבון? <a href="#" onclick="openLogin('up');return false">פתיחת חשבון חינם</a> · <a href="#" onclick="openLogin('forgot');return false">שכחתי סיסמה</a>`:mode==='pass'?'':`יש לך חשבון? <a href="#" onclick="openLogin('in');return false">התחברות</a>`}</p></form>`;
+  document.body.appendChild(m);const i=m.querySelector('input');if(i)i.focus();
+}
+function closeLogin(){const e=document.getElementById('loginModal');if(e)e.remove()}
+function loginNote(title,text){closeLogin();const m=document.createElement('div');m.className='modal on';m.id='loginModal';m.style.zIndex=30;m.innerHTML=`<div class="card" style="max-width:420px"><h2 style="margin-top:0">${title}</h2><p>${text}</p><button class="btn" onclick="openLogin('in')">התחברות</button></div>`;document.body.appendChild(m)}
+async function submitLogin(ev,mode){
+  ev.preventDefault();const go=$('#lGo'),err=$('#lErr'),email=($('#lEmail')||{}).value,password=($('#lPass')||{}).value,back='?redirect_to='+encodeURIComponent(location.origin+location.pathname);
+  go.disabled=true;err.textContent='';
   try{
-    const [body,sig]=String(code||'').replace(/\s+/g,'').split('.');
-    const key=await crypto.subtle.importKey('jwk',PUB,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
-    if(!await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,b64u.dec(sig),new TextEncoder().encode(body)))return null;
-    return JSON.parse(new TextDecoder().decode(b64u.dec(body)));
-  }catch(e){return null}
+    if(mode==='forgot'){await http('/auth/v1/recover'+back,{auth:false,body:{email}});loginNote('בדקו את המייל','אם קיים חשבון עם הכתובת הזו, נשלח אליה קישור לבחירת סיסמה חדשה.');return}
+    if(mode==='pass'){await http('/auth/v1/user',{method:'PUT',token:recTok.at,body:{password}});recTok=null;loginNote('הסיסמה הוחלפה','אפשר להתחבר עם הסיסמה החדשה.');return}
+    const j=await http(mode==='up'?'/auth/v1/signup'+back:'/auth/v1/token?grant_type=password',{auth:false,body:{email,password}});
+    if(!j.access_token){loginNote('כמעט סיימנו','שלחנו לך מייל עם קישור לאישור הכתובת. אחרי האישור אפשר להתחבר.');return}
+    setSess(j);await enterAccount();closeLogin();flash('התחברת ✅');const cb=loginCb;loginCb=null;if(cb)cb();
+  }catch(e){if(SESS&&!ST)setSess(null);updTrial();if(document.body.contains(err)){err.textContent=authErr(e);go.disabled=false}else flash(authErr(e))}
 }
-async function loadSub(){
-  const d=await readCode(store.get('sub'));
-  let lic='';try{lic=digits(JSON.parse(store.get('broker')||'{}').bLic)}catch(e){}
-  SUB=d&&d.e>=today()&&d.l===lic?d:null;updTrial();
-}
-async function activate(code){
-  if(!digits(S.v.bLic)){flash('קודם מלאו את מספר רישיון התיווך בפרופיל המשרד');$('#pay').classList.remove('on');openProfile();return}
-  const d=await readCode(code);
-  if(!d){flash('הקוד לא תקין. העתיקו את כל הקוד ונסו שוב');return}
-  if(d.l!==digits(S.v.bLic)){flash('הקוד הונפק למספר רישיון אחר מזה שבפרופיל');return}
-  if(d.e<today()){flash('תוקף הקוד הסתיים');return}
-  store.set('sub',String(code).replace(/\s+/g,''));await loadSub();$('#actCode').value='';$('#pay').classList.remove('on');flash('המנוי הופעל ✅');
-}
-function buyLink(a){const m=`שלום, אני רוצה לרכוש מנוי ${a.dataset.buy} לאתר חתימה למתווכים. מספר רישיון התיווך שלי: ${digits(S.v.bLic)}`;a.href='https://wa.me/972538243590?text='+encodeURIComponent(m)}
-document.querySelectorAll('[data-buy]').forEach(a=>a.addEventListener('click',()=>buyLink(a)));
-function openLogin(){
-  closeLogin();const m=document.createElement('div');m.className='modal on';m.id='loginModal';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
-  m.innerHTML=`<div class="card" style="max-width:420px;text-align:right"><h2 style="margin-top:0">🔑 התחברות</h2><p class="sub">בגרסה הזו אין עדיין חשבונות עם שם משתמש וסיסמה. ההסכמים, הלקוחות והפרופיל שלך שמורים בדפדפן הזה, ולכן אפשר להיכנס ישר.</p><div class="note">התחברות עם חשבון אישי, שמירה בענן ובכל מכשיר תתווסף בהמשך.</div><div class="hint" style="margin-top:10px">צריך עזרה? <a href="tel:0538243590">053-824-3590</a> · <a href="https://wa.me/972538243590" target="_blank" rel="noopener">וואטסאפ</a></div><div class="nav"><button class="btn sec" onclick="closeLogin()">סגור</button><button class="btn" onclick="closeLogin();openApp()">כניסה לאפליקציה ←</button></div></div>`;
+function openAccount(){
+  closeLogin();const m=document.createElement('div');m.className='modal on';m.id='loginModal';m.style.zIndex=30;m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
+  m.innerHTML=`<div class="card" style="max-width:420px;text-align:right"><h2 style="margin-top:0">החשבון שלי</h2><p><span dir="ltr">${esc(SESS.email)}</span></p><p class="sub">${!ST?'אין כרגע חיבור לשרת':ST.plan?`מסלול ${ST.plan==='B'?'בסיסי':'ללא הגבלה'}, פעיל עד ${fmtD(ST.expires)}`:'תקופת ניסיון'}</p>
+  <div class="brow row">${ST&&ST.admin?'<button class="btn" onclick="openAdmin()">ניהול לקוחות</button>':''}<button class="btn sec" onclick="closeLogin();showPay()">מנוי</button><button class="btn sec" onclick="closeLogin();openProfile()">פרופיל המשרד</button></div>
+  <div class="nav"><button class="btn sec" onclick="closeLogin()">סגור</button><button class="btn sec" onclick="logout()">התנתקות</button></div></div>`;
   document.body.appendChild(m);
 }
-function closeLogin(){const e=document.getElementById('loginModal');if(e)e.remove()}const LEGAL_UPD='23.12.2026';
+async function logout(){
+  try{await flush()}catch(e){}
+  const d=dirty();if((d.blob||Object.keys(d.docs).length||Object.keys(d.use).length)&&!confirm('יש שינויים שעוד לא נשמרו בענן, והם יימחקו מהדפדפן הזה. להתנתק בכל זאת?'))return;
+  try{await http('/auth/v1/logout?scope=local')}catch(e){}
+  setSess(null);[...BLOB,'docs','dirty','uid','docsUsed','sub'].forEach(drop);location.replace(location.pathname);
+}
+/* קישורים שחוזרים מהמייל: אישור כתובת או איפוס סיסמה. לא מתחברים מתוך קישור, כדי שקישור זר לא יכניס לחשבון זר. */
+async function authHash(){
+  const q=new URLSearchParams(location.hash.slice(1)),at=q.get('access_token');
+  if(!at&&!q.get('error_code'))return false;
+  history.replaceState(null,'',location.pathname);
+  if(!at){loginNote('הקישור לא תקף','ייתכן שפג תוקפו או שכבר השתמשו בו. אפשר לבקש קישור חדש.');return true}
+  if(q.get('type')!=='recovery'){loginNote('האימייל אושר ✅','עכשיו אפשר להתחבר.');return true}
+  try{const u=await http('/auth/v1/user',{method:'GET',token:at});recTok={at,email:u.email};openLogin('pass')}catch(e){flash(authErr(e))}
+  return true;
+}
+
+/* ---------- ניהול לקוחות (רק לחשבון מנהל; השרת אוכף את ההרשאה) ---------- */
+async function openAdmin(){
+  let a;try{a=await http('/rest/v1/rpc/admin_list_users',{body:{}})}catch(e){flash(authErr(e));return}
+  closeLogin();const m=document.createElement('div');m.className='modal on';m.id='loginModal';m.style.zIndex=30;m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
+  m.innerHTML=`<div class="card" style="max-width:760px;text-align:right;max-height:90vh;overflow:auto"><h2 style="margin-top:0">ניהול לקוחות (${a.length})</h2><p class="sub">אחרי שהתשלום התקבל: בוחרים מסלול וחודשים ולוחצים "הפעלה". חידוש מתווסף לסוף התקופה הקיימת.</p>
+  ${a.map(u=>{const on=u.expires_on&&u.expires_on>=today();return `<div class="arow" data-u="${esc(u.user_id)}"><div class="ainfo"><b>${esc(u.name||'ללא שם')}</b><small><span dir="ltr">${esc(u.email)}</span>${u.phone?' · '+esc(u.phone):''}${u.license?' · רישיון '+esc(u.license):''} · ${Number(u.docs)} מסמכים</small></div><span class="abadge ${on?'ok':'dr'}">${on?(u.plan==='B'?'בסיסי':'ללא הגבלה')+' עד '+fmtD(u.expires_on):u.expires_on?'פג ב-'+fmtD(u.expires_on):'ניסיון'}</span>
+  <div class="abtns"><select aria-label="מסלול" style="width:auto;padding:6px"><option value="B">בסיסי</option><option value="U" ${u.plan==='U'?'selected':''}>ללא הגבלה</option></select><input type="number" min="1" max="24" value="1" aria-label="חודשים" title="חודשים" style="width:64px;padding:6px"><button class="btn" onclick="setSub(this)">הפעלה</button>${on?'<button class="btn sec" onclick="setSub(this,0)">ביטול</button>':''}</div></div>`}).join('')}
+  <div class="nav"><button class="btn sec" onclick="closeLogin()">סגור</button></div></div>`;
+  document.body.appendChild(m);
+}
+async function setSub(btn,zero){
+  const r=btn.closest('.arow'),plan=r.querySelector('select').value,months=zero===0?0:Number(r.querySelector('input').value),name=r.querySelector('small span').textContent;
+  if(zero!==0&&!(months>=1&&months<=24)){flash('מספר חודשים: 1 עד 24');return}
+  if(!confirm(zero===0?`לסיים עכשיו את המנוי של ${name}?`:`להפעיל ל-${name} מסלול ${plan==='B'?'בסיסי':'ללא הגבלה'} ל-${months} חודשים?`))return;
+  btn.disabled=true;
+  try{const d=await http('/rest/v1/rpc/admin_set_subscription',{body:{p_user:r.dataset.u,p_plan:plan,p_months:months}});await openAdmin();flash(zero===0?'המנוי הסתיים':'המנוי פעיל עד '+fmtD(d));loadStatus().catch(()=>{})}catch(e){btn.disabled=false;flash(authErr(e))}
+}
+const LEGAL_UPD='23.12.2026';
 const LEGAL_BIZ='<p><b>בעלת האתר ומפעילתו:</b> "חתימה למתווכים", הפועלת באמצעות תיווך נדל״ן, עוסק מורשה מספר 214409898, אבן שמואל 3, ירושלים. דוא״ל: <a href="mailto:hadasyechezkel2005@gmail.com">hadasyechezkel2005@gmail.com</a>. טלפון ווואטסאפ: <a href="tel:0538243590">053-824-3590</a>.</p>';
 const LEGAL={
  privacy:{title:'מדיניות פרטיות',body:`<p><small>עודכן לאחרונה: ${LEGAL_UPD}</small></p>${LEGAL_BIZ}
  <h3>1. כללי</h3>
  <p>מדיניות זו מסבירה כיצד האתר "חתימה למתווכים" (להלן: "<b>האתר</b>" או "<b>השירות</b>") מטפל במידע. השימוש באתר מהווה הסכמה למדיניות זו. הנוסח כתוב בלשון זכר מטעמי נוחות בלבד, ופונה לכל המינים. המדיניות נערכת בהתאם לחוק הגנת הפרטיות, התשמ״א-1981 ולתקנותיו (להלן: "<b>חוק הגנת הפרטיות</b>").</p>
  <h3>2. מי משתמש באתר, ומי אחראי על המידע</h3>
- <p>האתר מיועד למתווכי מקרקעין ("<b>המשתמש</b>"). המשתמש מזין באתר פרטים של לקוחותיו ("<b>הלקוחות</b>") כדי להפיק עבורם הסכמים. לגבי פרטי הלקוחות, המשתמש הוא הגורם שקובע את מטרות השימוש במידע ואת אופן השימוש בו, ובמונחי חוק הגנת הפרטיות הוא בעל המאגר. האתר מספק לו כלי טכנולוגי בלבד.</p>
+ <p>האתר מיועד למתווכי מקרקעין ("<b>המשתמש</b>"). המשתמש מזין באתר פרטים של לקוחותיו ("<b>הלקוחות</b>") כדי להפיק עבורם הסכמים. לגבי פרטי הלקוחות, המשתמש הוא הגורם שקובע את מטרות השימוש במידע ואת אופן השימוש בו, ובמונחי חוק הגנת הפרטיות הוא בעל השליטה במאגר. האתר שומר ומעבד את המידע הזה עבורו ולפי הוראותיו בלבד. לגבי פרטי החשבון של המשתמש עצמו, האתר הוא האחראי למידע.</p>
  <h3>3. איזה מידע מעורב בשירות</h3>
  <ul>
+ <li><b>פרטי חשבון:</b> כתובת דוא״ל, סיסמה (נשמרת בצורה מוצפנת חד-כיוונית ואינה גלויה לנו), מסלול המנוי, תוקפו ומספר המסמכים שהופקו.</li>
  <li><b>פרטי המשרד:</b> שם, מספר רישיון תיווך, טלפון, דוא״ל, כתובת ולוגו.</li>
  <li><b>פרטי לקוחות:</b> שם, תעודת זהות, טלפון, כתובת, דוא״ל, וכן כתובות נכסים ופרטי עסקה.</li>
  <li><b>הסכמים וחתימות:</b> ההסכמים שהופקו, החתימות שנחתמו עליהם, ותאריך ושעת החתימה כפי שנרשמו במכשיר.</li>
  <li><b>תזכורות:</b> פרטי קונים במעקב והמועד שנקבע לחזור אליהם.</li>
  <li><b>פנייה לתמיכה:</b> מה שהמשתמש בוחר למסור בשיחה או בהודעה לתמיכה.</li></ul>
  <h3>4. היכן המידע נשמר</h3>
- <p>בגרסה הנוכחית של השירות המידע שבסעיף 3 נשמר <b>בדפדפן של המשתמש, במכשיר שלו בלבד</b>, ואינו נשלח לשרתי האתר ואינו נשמר בהם. משמעות הדבר: (א) מחיקת נתוני הדפדפן, שימוש בדפדפן אחר או במכשיר אחר, יביאו לכך שהמידע לא יהיה זמין; (ב) האבטחה הפיזית והלוגית של המכשיר, ובכלל זה סיסמה, עדכוני אבטחה ושימוש במחשב משותף, היא באחריות המשתמש. אם ישתנה אופן השמירה, למשל מעבר לשמירה בענן, תעודכן מדיניות זו מראש ותינתן על כך הודעה באתר.</p>
+ <p>המידע שבסעיף 3 נשמר <b>בחשבון של המשתמש, בשרתי ענן באירופה</b> של חברת Supabase, המספקת לאתר שירותי אחסון ומסד נתונים. המידע מועבר בתקשורת מוצפנת, והגישה אליו מוגבלת כך שכל משתמש רואה רק את המידע של החשבון שלו. למפעילת האתר יש גישה טכנית לשרת, והיא תשתמש בה רק לצורך תפעול, תמיכה, גיבוי ומילוי חובות לפי דין. עותק עבודה של המידע נשמר גם בדפדפן של המשתמש, ונמחק ממנו בלחיצה על "התנתקות". שמירה על הסיסמה, והתנתקות בסיום השימוש במכשיר משותף, הן באחריות המשתמש.</p>
  <h3>5. קישורים לחתימה ולעותק חתום</h3>
- <p>האתר מאפשר ליצור קישור שבו משובצים תוכן המסמך ופרטי הצדדים, ובכלל זה תעודת זהות. הקישור אינו נשמר בשרת. כל מי שמחזיק בקישור יכול לקרוא את המסמך. לכן יש לשלוח קישור רק ללקוח הרלוונטי, באמצעי שליחה שהמשתמש סומך עליו, ולא לפרסמו.</p>
+ <p>האתר מאפשר ליצור קישור שבו משובצים תוכן המסמך ופרטי הצדדים, ובכלל זה תעודת זהות. כל מי שמחזיק בקישור יכול לקרוא את המסמך. לכן יש לשלוח קישור רק ללקוח הרלוונטי, באמצעי שליחה שהמשתמש סומך עליו, ולא לפרסמו.</p>
  <h3>6. מטרות השימוש</h3>
  <p>המידע משמש אך ורק להפקת הסכמים, לחתימה עליהם, לשליחתם, לארכיון ולתזכורות של המשתמש, ולמתן תמיכה. האתר אינו משתמש במידע לדיוור פרסומי, ואינו מוכר מידע לצדדים שלישיים.</p>
  <h3>7. שיתוף מידע עם אחרים</h3>
  <ul>
  <li><b>שליחה בהודעה:</b> שליחת קישור או קובץ במייל, ב-SMS או בוואטסאפ נעשית מהמכשיר של המשתמש ובאמצעות האפליקציות שלו. תנאי השימוש ומדיניות הפרטיות של אותם שירותים חלים על ההודעות שנשלחות דרכם.</li>
+ <li><b>ספק אחסון:</b> Supabase, כמתואר בסעיף 4, שמחזיקה את המידע עבור האתר.</li>
  <li><b>סליקת תשלומים:</b> כאשר יופעל מנוי בתשלום, התשלום יתבצע באמצעות ספק סליקה חיצוני מורשה. פרטי כרטיס האשראי יימסרו לספק הסליקה בלבד ולא יישמרו באתר. כיום התשלום נעשה מחוץ לאתר, בביט או בהעברה בנקאית.</li>
  <li><b>דרישה חוקית:</b> מידע יימסר לרשות מוסמכת רק אם נדרש כך לפי דין, ובמידה שהאתר מחזיק בו.</li></ul>
  <h3>8. עוגיות וכלי מעקב</h3>
- <p>האתר אינו משתמש כיום בעוגיות מעקב, בכלי ניתוח או בפרסום. נעשה שימוש באחסון המקומי של הדפדפן אך ורק לשמירת הנתונים של המשתמש, כמתואר בסעיף 4.</p>
+ <p>האתר אינו משתמש כיום בעוגיות מעקב, בכלי ניתוח או בפרסום. נעשה שימוש באחסון המקומי של הדפדפן אך ורק לשמירת ההתחברות ועותק העבודה של המשתמש, כמתואר בסעיף 4.</p>
  <h3>9. שמירה ומחיקה</h3>
- <p>המשתמש שולט במידע השמור בדפדפן שלו, ויכול למחוק לקוחות, כתובות והסכמים מתוך האתר, או למחוק את כל נתוני האתר דרך הגדרות הדפדפן. קובץ גיבוי שהמשתמש הוריד מכיל את הנתונים שלעיל, כולל פרטי לקוחות, ושמירתו והשמדתו באחריות המשתמש.</p>
+ <p>המידע נשמר כל עוד החשבון קיים. המשתמש יכול למחוק לקוחות, כתובות והסכמים מתוך האתר, ולבקש מהתמיכה למחוק את החשבון על כל המידע שבו. קובץ גיבוי שהמשתמש הוריד מכיל את הנתונים שלעיל, כולל פרטי לקוחות, ושמירתו והשמדתו באחריות המשתמש.</p>
  <h3>10. חובות המשתמש כלפי לקוחותיו</h3>
  <p>המשתמש אחראי כלפי לקוחותיו לכל הנדרש לפי חוק הגנת הפרטיות לגבי פרטיהם, ובכלל זה: לאסוף ולשמור רק מידע הנחוץ למטרה; ליידע את הלקוח מראש בדבר מטרות איסוף המידע ושימושיו (סעיף 11 לחוק); להגן על המידע בהתאם לתקנות אבטחת מידע; לטפל בבקשות עיון ותיקון של לקוחותיו; ולבדוק אם חלה עליו חובת רישום מאגר מידע או חובה אחרת לפי החוק. האתר אינו מחליף חובות אלה.</p>
  <h3>11. זכויותיך</h3>
- <p>לפי חוק הגנת הפרטיות לכל אדם זכות לעיין במידע עליו המוחזק במאגר, ולבקש לתקן או למחוק מידע שאינו נכון, שלם, ברור או מעודכן. מאחר שהמידע שבאתר נשמר במכשיר המשתמש, בקשות של לקוחות של משתמש יופנו אל המשתמש עצמו. בקשות הנוגעות למידע שנמסר לאתר בפנייה לתמיכה אפשר להפנות לפרטי הקשר שבסעיף 14.</p>
+ <p>לפי חוק הגנת הפרטיות לכל אדם זכות לעיין במידע עליו המוחזק במאגר, ולבקש לתקן או למחוק מידע שאינו נכון, שלם, ברור או מעודכן. בקשות של לקוחות של משתמש יופנו אל המשתמש עצמו, שהוא האחראי למידע שלהם, והאתר יסייע לו לטפל בהן. בקשות של משתמשים לגבי פרטי החשבון שלהם אפשר להפנות לפרטי הקשר שבסעיף 14.</p>
  <h3>12. קטינים</h3>
  <p>השירות מיועד לבעלי רישיון תיווך, ואינו מיועד לקטינים.</p>
  <h3>13. שינויים במדיניות</h3>
@@ -542,12 +686,12 @@ const LEGAL={
  <ul>
  <li><b>מסלולים ומחירים:</b> מסלולי המנוי ומחיריהם מפורסמים באתר. המחירים בשקלים חדשים ואינם כוללים מע״מ, שיתווסף לפי שיעורו בדין.</li>
  <li><b>תקופת ניסיון:</b> ניתן להפיק 3 מסמכים ללא תשלום. לאחר מכן נדרש מנוי להמשך שימוש.</li>
- <li><b>תשלום וחידוש:</b> התשלום נעשה מראש, בביט או בהעברה בנקאית, ולאחריו נשלח קוד הפעלה לתקופה ששולמה. המנוי אינו מתחדש ואינו מחויב אוטומטית. הקוד אישי, קשור למספר רישיון התיווך של המשתמש, ואין להעבירו לאחר.</li>
+ <li><b>תשלום וחידוש:</b> התשלום נעשה מראש, בביט או בהעברה בנקאית, ולאחריו המנוי מופעל בחשבון המשתמש לתקופה ששולמה. המנוי אינו מתחדש ואינו מחויב אוטומטית. החשבון אישי, מיועד למתווך אחד, ואין להעביר את פרטי הכניסה לאחר.</li>
  <li><b>ביטול:</b> המשתמש רשאי לבטל את המנוי בכל עת, בהודעה לתמיכה, והביטול ייכנס לתוקף בסוף התקופה ששולמה. החזרים יינתנו בהתאם להוראות חוק הגנת הצרכן, התשמ״א-1981 ולהוראות כל דין.</li>
  <li><b>שינוי מחירים:</b> שינוי במחיר או בתכולת מסלול יפורסם באתר ויחול על תקופות חיוב עתידיות, לאחר מתן הודעה סבירה מראש.</li>
  <li><b>אי תשלום:</b> אי תשלום במועד עלול לגרום להגבלת הגישה לשירות עד להסדרת התשלום.</li></ul>
  <h3>8. שמירת מידע וגיבוי</h3>
- <p>המידע שבאתר נשמר בדפדפן של המשתמש, כמפורט במדיניות הפרטיות. באחריות המשתמש לגבות את המידע באופן קבוע באמצעות אפשרות "גיבוי נתונים". ספק השירות אינו אחראי לאובדן מידע שנגרם מניקוי נתוני הדפדפן, החלפת מכשיר, תקלה במכשיר או כל סיבה אחרת שאינה בשליטתו.</p>
+ <p>המידע נשמר בחשבון המשתמש בענן, כמפורט במדיניות הפרטיות. מומלץ למשתמש לשמור עותק של הסכמים חתומים, ולהוריד מדי פעם גיבוי באמצעות אפשרות "גיבוי נתונים". בכפוף לסעיף 11, ספק השירות אינו אחראי לאובדן מידע שנגרם מסיבה שאינה בשליטתו.</p>
  <h3>9. קניין רוחני</h3>
  <p>האתר, עיצובו, הקוד, הטקסטים והתבניות הם קניינו של ספק השירות או של בעלי הזכויות בהם. המשתמש מקבל רישיון אישי, מוגבל, שאינו ניתן להעברה ושאינו בלעדי להשתמש בשירות לצורכי עבודת התיווך שלו, למשך תקופת המנוי. אין להעתיק, להפיץ, למכור או לפרסם את האתר או חלקים ממנו. המסמכים שהמשתמש מפיק הם שלו, והוא רשאי להשתמש בהם לצורכי עסקיו.</p>
  <h3>10. זמינות השירות</h3>
@@ -572,7 +716,7 @@ const LEGAL={
   m.innerHTML=`<div class="card legal" style="max-width:640px;text-align:right;max-height:88vh;overflow:auto"><h2 style="margin-top:0">${d.title}</h2>${d.body}<div class="nav"><span></span><button class="btn" onclick="closeLegal()">סגור</button></div></div>`;
   document.body.appendChild(m);
 }
-function closeLegal(){const e=document.getElementById('legalModal');if(e)e.remove()}function hasConsent(){try{const c=JSON.parse(store.get('consent')||'null');return !!c&&c.v===LEGAL_UPD}catch(e){return false}}
+function closeLegal(){const e=document.getElementById('legalModal');if(e)e.remove()}function hasConsent(){try{const c=JSON.parse(store.get('consent')||'null');return !!c&&c.v===LEGAL_UPD+'/2'}catch(e){return false}}
 function askConsent(cb){
   closeConsent();window._consentCb=cb;
   const m=document.createElement('div');m.className='modal on';m.id='consentModal';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
@@ -584,7 +728,7 @@ function askConsent(cb){
 function closeConsent(){const e=document.getElementById('consentModal');if(e)e.remove()}
 function acceptConsent(){
   if(!document.getElementById('cAgree').checked)return;
-  store.set('consent',JSON.stringify({v:LEGAL_UPD,t:Date.now()}));
+  store.set('consent',JSON.stringify({v:LEGAL_UPD+'/2',t:Date.now()}));
   const cb=window._consentCb;closeConsent();if(cb)cb();
 }function openCancel(){
   closeCancel();const m=document.createElement('div');m.className='modal on';m.id='cancelModal';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
@@ -592,13 +736,7 @@ function acceptConsent(){
   m.innerHTML=`<div class="card" style="max-width:440px;text-align:right"><h2 style="margin-top:0">ניהול וביטול מנוי</h2><p class="sub">המנוי לא מתחדש ולא מחויב אוטומטית. כדי להפסיק פשוט לא מחדשים. אפשר גם לבטל בהודעה לתמיכה.</p><div class="note">אם עדיין לא התחלת מנוי בתשלום, אין צורך לבטל כלום.</div><p class="hint" style="margin-top:10px">לביטול, שלח/י הודעה לתמיכה ונטפל בבקשה:</p><div class="brow"><a class="btn" style="text-decoration:none" href="https://wa.me/972538243590?text=${msg}" target="_blank" rel="noopener">💬 בקשת ביטול בוואטסאפ</a><a class="btn sec" style="text-decoration:none" href="tel:0538243590">📞 053-824-3590</a></div><div class="nav"><span></span><button class="btn sec" onclick="closeCancel()">סגור</button></div></div>`;
   document.body.appendChild(m);
 }
-function closeCancel(){const e=document.getElementById('cancelModal');if(e)e.remove()}function showPay(){
-  const full=SUB&&SUB.p==='B'&&monthStats().n>=BASIC_LIMIT;
-  $('#payState').textContent=full?'הגעתם ל-25 הסכמים החודש. אפשר לשדרג למסלול ללא הגבלה.':SUB?'המנוי פעיל עד '+fmtD(SUB.e)+'. כאן אפשר לחדש או לשדרג.':docsUsed()>=LIMIT?'תקופת הניסיון (3 מסמכים) הסתיימה. להמשך יש לרכוש מנוי.':'בתקופת הניסיון אפשר להפיק 3 מסמכים בחינם.';
-  $('#pay').classList.add('on')}
-
-
-/* ת"ז ישראלית */
+function closeCancel(){const e=document.getElementById('cancelModal');if(e)e.remove()}/* ת"ז ישראלית */
 function validId(id){id=String(id||'').replace(/\D/g,'');if(id.length<5||id.length>9)return false;id=id.padStart(9,'0');let s=0;for(let i=0;i<9;i++){let n=+id[i]*(i%2+1);if(n>9)n-=9;s+=n}return s%10===0}
 
 /* ---------- רינדור ---------- */
@@ -641,7 +779,7 @@ function saveDoc(){if(S.signMode)return;
   const last=steps().length-1,status=S.step>=last?(allSigned()?'נחתם':'מוכן לחתימה'):'טיוטה';
   const a=docsList().filter(d=>d.id!==S.docId);
   a.unshift({id:S.docId,tpl:S.tpl,preset:!!S.preset,v,k:S.strokes||{},times:S.sigTimes||{},step:S.step,status,name:nm,counted:!!S.counted,upd:Date.now()});
-  try{store.set('docs',JSON.stringify(a.slice(0,40)))}catch(e){try{store.set('docs',JSON.stringify(a.slice(0,10)))}catch(e2){}}
+  try{store.set('docs',JSON.stringify(a.slice(0,MAXDOCS)))}catch(e){try{store.set('docs',JSON.stringify(a.slice(0,10)))}catch(e2){}}
 }
 function openDoc(id){
   const d=docsList().find(x=>x.id===id);if(!d||!TEMPLATES[d.tpl])return;
@@ -655,16 +793,16 @@ function dupDoc(id){
   S.sigs={};S.strokes={};S.sigTimes={};S.docId=null;S.counted=false;S.sentAsk=false;S.step=0;if('start' in S.v)S.v.start=today();
   render();scrollTo(0,0);flash('הועתק כהסכם חדש. עדכן את מה שהשתנה');
 }
-function delDoc(id){const a=docsList(),d=a.find(x=>x.id===id);if(!d||!confirm('למחוק את ההסכם של '+(d.name||'לקוח ללא שם')+' מהרשימה?'))return;store.set('docs',JSON.stringify(a.filter(x=>x.id!==id)));render()}
+function delDoc(id){const a=docsList(),d=a.find(x=>x.id===id);if(!d||!confirm('למחוק את ההסכם של '+(d.name||'לקוח ללא שם')+' מהרשימה?'))return;store.set('docs',JSON.stringify(a.filter(x=>x.id!==id)));mark(m=>{m.docs[id]=0});render()}
 function archiveHTML(){
   const a=docsList();let h='';
   if(a.length){
     const show=S.allDocs?a:a.slice(0,5);
     h+=`<div class="arch"><h3>📁 ההסכמים שלי (${a.length})</h3>`+show.map(d=>`<div class="arow"><div class="ainfo"><b>${esc(TEMPLATES[d.tpl]?TEMPLATES[d.tpl].title:d.tpl)}</b><small>${esc(d.name||'ללא שם')} · ${new Date(d.upd).toLocaleDateString('he-IL')}</small></div><span class="abadge ${d.status==='נחתם'?'ok':d.status==='טיוטה'?'dr':''}">${d.status}</span><div class="abtns"><button class="btn sec" onclick="openDoc('${d.id}')">${d.status==='טיוטה'?'המשך':'פתח'}</button><button class="btn sec" onclick="dupDoc('${d.id}')">שכפל</button><button class="btn sec" onclick="copyDocLink('${d.id}')" title="העתק קישור להסכם">🔗 קישור</button><button class="xdel" aria-label="מחק הסכם" title="מחק" onclick="delDoc('${d.id}')">✕</button></div></div>`).join('')+(a.length>5?`<button class="linkbtn" onclick="S.allDocs=!S.allDocs;render()">${S.allDocs?'הצג פחות':'הצג את כל ההסכמים'}</button>`:'')+`</div>`;
   }
-  return h+`<div class="backrow"><span>💾 הנתונים נשמרים בדפדפן הזה בלבד.</span><button class="linkbtn" onclick="exportData()">גיבוי נתונים</button><label>שחזור מגיבוי<input type="file" accept="application/json" hidden onchange="importData(this.files[0])"></label></div>`;
+  return h+`<div class="backrow"><span>☁️ הנתונים נשמרים בחשבון שלך.</span><button class="linkbtn" onclick="exportData()">גיבוי נתונים</button><label>שחזור מגיבוי<input type="file" accept="application/json" hidden onchange="importData(this.files[0])"></label></div>`;
 }
-const DKEYS=['broker','docLog','props','buyers','clients','docs','sub'];
+const DKEYS=['broker','docLog','props','buyers','clients','docs'];
 function exportData(){
   const o={app:'chatima',ver:1,at:new Date().toISOString(),data:{}};
   DKEYS.forEach(k=>{const x=store.get(k);if(x!=null)o.data[k]=x});
@@ -778,9 +916,10 @@ function clearPad(role){delete S.sigs[role];if(S.strokes)delete S.strokes[role];
 /* ---------- ייצוא + מגבלת ניסיון ---------- */
 function gate(){
   if(S.counted)return true;
-  if(SUB&&SUB.e>=today()){if(SUB.p==='B'&&monthStats().n>=BASIC_LIMIT){showPay();return false}}
-  else if(docsUsed()>=LIMIT){showPay();return false}
-  store.set('docsUsed',docsUsed()+1);logDoc(S.tpl);saveClient(S.v);if(S.tpl==='buyer')saveBuyer(S.v);saveProps([S.v.pAddr,...String(S.v.shown||'').split('\n')]);S.counted=true;updTrial();saveDoc();return true;
+  if(!SESS){openLogin('in');return false}
+  if(!ST){flash('אין כרגע חיבור לשרת. נסו שוב בעוד רגע');loadStatus().catch(()=>{});return false}
+  if(limitHit()){showPay();return false}
+  if(!S.docId)S.docId=newId();const uid=S.docId;ST.total++;ST.month++;mark(d=>{d.use[uid]=1});logDoc(S.tpl);saveClient(S.v);if(S.tpl==='buyer')saveBuyer(S.v);saveProps([S.v.pAddr,...String(S.v.shown||'').split('\n')]);S.counted=true;updTrial();saveDoc();return true;
 }
 function doPrint(){if(gate())window.print()}
 function wordFile(signed){
@@ -907,7 +1046,7 @@ async function copyDocLink(id){
   flash('הקישור הועתק. פתיחתו בכל מכשיר מכניסה את ההסכם לארכיון');
 }
 function showBadLink(){$('#landing').hidden=true;$('#app').hidden=false;document.body.classList.add('signing');$('#app').innerHTML='<div class="card"><h2>הקישור לא תקין</h2><p class="sub">הקישור נחתך או שאינו שלם. בקש מהמתווך לשלוח קישור חדש.</p></div>'}
-async function handleHash(){const lg=/^#(privacy|terms)$/.exec(location.hash||'');if(lg){openLegal(lg[1]);return}
+async function handleHash(){if(await authHash())return;const lg=/^#(privacy|terms)$/.exec(location.hash||'');if(lg){openLegal(lg[1]);return}
   const m=/^#([srv])=(.+)$/.exec(location.hash||'');if(!m)return;
   let o;try{o=await unpack(m[2]);if(!TEMPLATES[o.t])throw 0}catch(e){showBadLink();return}
   if(m[1]==='r'){importDoc(o);return}
@@ -920,7 +1059,7 @@ function importDoc(o){
   const tpl=TEMPLATES[o.t],roles=tpl.signers.filter(s=>!s[3]||(v[s[3]]||'').trim()).map(s=>s[0]),signed=roles.every(r=>k[r]);
   const rec={id:o.id,tpl:o.t,preset:!!o.p,v,k,times:o.tm||{},step:99,status:signed?'נחתם':'מוכן לחתימה',name:fullName(v.cFirst,v.cLast)||v.p2Name||'',counted:true,upd:Date.now()};
   BKEYS.forEach(x=>delete rec.v[x]);
-  const a=docsList().filter(d=>d.id!==o.id);a.unshift(rec);try{store.set('docs',JSON.stringify(a.slice(0,40)))}catch(e){}
+  const a=docsList().filter(d=>d.id!==o.id);a.unshift(rec);try{store.set('docs',JSON.stringify(a.slice(0,MAXDOCS)))}catch(e){}
   history.replaceState(null,'',location.pathname+location.search);
   S.signMode=null;document.body.classList.remove('signing');$('#landing').hidden=true;$('#app').hidden=false;
   openDoc(o.id);flash(signed?'המסמך החתום נקלט בארכיון ✅':'המסמך נקלט בארכיון');
@@ -948,7 +1087,7 @@ function saveSignedCopy(){
   try{
     const v=Object.assign({},S.v);BKEYS.forEach(x=>delete v[x]);
     const rec={id:S.docId,tpl:S.tpl,preset:!!S.preset,v,k:S.strokes||{},times:S.sigTimes||{},step:99,status:'נחתם',name:fullName(S.v.cFirst,S.v.cLast)||S.v.p2Name||'',counted:true,upd:Date.now()};
-    const a=docsList().filter(d=>d.id!==rec.id);a.unshift(rec);store.set('docs',JSON.stringify(a.slice(0,40)));return true;
+    const a=docsList().filter(d=>d.id!==rec.id);a.unshift(rec);store.set('docs',JSON.stringify(a.slice(0,MAXDOCS)));return true;
   }catch(e){return false}
 }
 function copyCh(ch){
@@ -966,10 +1105,10 @@ function retCh(ch){
   else location.href=`mailto:${encodeURIComponent(v.bEmail)}?subject=${encodeURIComponent('מסמך חתום')}&body=${b}`;
 }function newDoc(){const b={};BKEYS.forEach(k=>b[k]=S.v[k]);S.v=b;S.tpl=null;S.sigs={};S.strokes={};S.sigTimes={};S.docId=null;S.sentAsk=false;S.signLink='';S.counted=false;S.step=0;render()}
 /* ---------- ניווט בין דף הנחיתה לאפליקציה ---------- */
-function openApp(k){if(!hasConsent()){askConsent(()=>openApp(k));return}$('#landing').hidden=true;$('#app').hidden=false;if(k&&TEMPLATES[k])pick(k);else render();scrollTo(0,0)}
+function openApp(k){if(!hasConsent()){askConsent(()=>openApp(k));return}if(!SESS){openLogin('up',()=>openApp(k));return}$('#landing').hidden=true;$('#app').hidden=false;if(k&&TEMPLATES[k])pick(k);else render();scrollTo(0,0)}
 function goHome(sec){$('#app').hidden=true;$('#landing').hidden=false;if(sec){const e=document.getElementById(sec);if(e)e.scrollIntoView()}else scrollTo(0,0)}
 $('#lpTpls').innerHTML=Object.entries(TEMPLATES).map(([k,t])=>`<button class="tpl" onclick="openApp('${k}')"><span class="ic">${t.icon}</span><b>${t.title}</b><small>${t.desc}</small></button>`).join('');
-updTrial();render();loadSub();handleHash();addEventListener('hashchange',handleHash);
+render();boot();handleHash();addEventListener('hashchange',handleHash);
 </script>
 </body>
 </html>
